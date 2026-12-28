@@ -411,7 +411,6 @@ def render_sidebar():
             "Grid resolution",
             min_value=80,
             max_value=260,
-            value=st.session_state[ss("grid_points")],
             step=10,
             key=ss("grid_points"),
         )
@@ -420,7 +419,6 @@ def render_sidebar():
             "Axis range",
             min_value=2.0,
             max_value=10.0,
-            value=st.session_state[ss("plot_range")],
             step=0.5,
             key=ss("plot_range"),
         )
@@ -432,7 +430,6 @@ def render_sidebar():
             "Number of charges",
             min_value=1,
             max_value=4,
-            value=st.session_state[ss("num_charges")],
             step=1,
             key=ss("num_charges"),
         )
@@ -440,13 +437,15 @@ def render_sidebar():
         plot_range = float(st.session_state[ss("plot_range")])
         n = st.session_state[ss("num_charges")]
 
+        for name in ["probe_x", "probe_y"] + [f"{axis}_{i}" for axis in "xy" for i in range(4)]:
+            st.session_state[ss(name)] = min(plot_range, max(-plot_range, float(st.session_state[ss(name)])))
+
         for i in range(n):
             with st.expander(f"Charge {i + 1}", expanded=(i < 2)):
                 st.slider(
                     f"q{i + 1}",
                     min_value=-5.0,
                     max_value=5.0,
-                    value=float(st.session_state[ss(f"q_{i}")]),
                     step=0.1,
                     key=ss(f"q_{i}"),
                 )
@@ -454,7 +453,6 @@ def render_sidebar():
                     f"x{i + 1}",
                     min_value=-plot_range,
                     max_value=plot_range,
-                    value=float(st.session_state[ss(f"x_{i}")]),
                     step=0.1,
                     key=ss(f"x_{i}"),
                 )
@@ -462,7 +460,6 @@ def render_sidebar():
                     f"y{i + 1}",
                     min_value=-plot_range,
                     max_value=plot_range,
-                    value=float(st.session_state[ss(f"y_{i}")]),
                     step=0.1,
                     key=ss(f"y_{i}"),
                 )
@@ -481,7 +478,6 @@ def render_sidebar():
                 "Vector density",
                 min_value=10,
                 max_value=30,
-                value=st.session_state[ss("vector_density")],
                 step=1,
                 key=ss("vector_density"),
             )
@@ -491,7 +487,6 @@ def render_sidebar():
                 "Field-line density",
                 min_value=0.6,
                 max_value=2.4,
-                value=st.session_state[ss("stream_density")],
                 step=0.1,
                 key=ss("stream_density"),
             )
@@ -503,7 +498,6 @@ def render_sidebar():
             "Probe x",
             min_value=-plot_range,
             max_value=plot_range,
-            value=float(st.session_state[ss("probe_x")]),
             step=0.1,
             key=ss("probe_x"),
         )
@@ -511,7 +505,6 @@ def render_sidebar():
             "Probe y",
             min_value=-plot_range,
             max_value=plot_range,
-            value=float(st.session_state[ss("probe_y")]),
             step=0.1,
             key=ss("probe_y"),
         )
@@ -525,11 +518,11 @@ def render_metrics(charges):
     pattern = detect_pattern(charges)
     probe = field_at_point(probe_x, probe_y, charges)
 
-    col1, col2, col3, col4 = st.columns(4)
+    col1, col2 = st.columns(2)
     col1.metric("Number of charges", len(charges))
     col2.metric("Net charge", f"{total_q:+.2f}")
-    col3.metric("Pattern", pattern)
-    col4.metric("Probe point", f"({probe_x:.2f}, {probe_y:.2f})")
+    st.markdown(f"**Pattern:** {pattern}")
+    st.markdown(f"**Probe point:** ({probe_x:.2f}, {probe_y:.2f})")
 
     st.markdown("### Probe analysis")
 
@@ -542,12 +535,13 @@ def render_metrics(charges):
 
     Ex, Ey, V, Emag, angle = probe
 
-    c1, c2, c3, c4, c5 = st.columns(5)
+    c1, c2 = st.columns(2)
+    c3, c4 = st.columns(2)
     c1.metric(r"$E_x$", f"{Ex:.3f}")
     c2.metric(r"$E_y$", f"{Ey:.3f}")
     c3.metric(r"$|E|$", f"{Emag:.3f}")
     c4.metric(r"$V$", f"{V:.3f}")
-    c5.metric("Direction", f"{angle:.1f}°")
+    st.metric("Direction", f"{angle:.1f}°")
 
     with st.expander("Interpretation", expanded=True):
         if np.isclose(Emag, 0.0, atol=1e-3):
@@ -588,13 +582,13 @@ This module uses the point-charge model in arbitrary units:
   \mathbf{E}(\mathbf{r}) = \sum_i q_i \frac{\mathbf{r} - \mathbf{r}_i}{|\mathbf{r} - \mathbf{r}_i|^3}
   $$
 
-where \($$ r_i = |\mathbf{r} - \mathbf{r}_i| $$ \)  is the distance from the field point to the \(i\)-th charge.
+where $r_i = |\mathbf{r} - \mathbf{r}_i|$ is the distance from the field point to the $i$-th charge.
 
 **How to read the plot**
-- **Heatmap** shows field strength \( $$|\mathbf{E}|$$ \)
+- **Heatmap** shows field strength $|\mathbf{E}|$
 - **Field lines** show the direction of the electric field
 - **Equipotentials** connect points of equal electric potential
-- **Probe point** gives local numerical values of \($$E_x$$\), \($$E_y$$\), \( $$|\mathbf{E}|$$ \), and \(V\)
+- **Probe point** gives local numerical values of $E_x$, $E_y$, $|\mathbf{E}|$, and $V$
 
 A small circular region around each charge is masked in the plot to avoid divergence at the exact charge position in the point-charge model.
 """

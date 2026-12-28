@@ -1,17 +1,33 @@
+from pathlib import Path
+
 import streamlit as st
 
-from modules.mechanics import projectile_motion, oscillations, orbital_motion, fluid_flow
-from modules.electrodynamics import electric_field, lorentz_force
-from modules.nuclear import radioactive_decay, binding_energy
+from modules.mechanics import projectile_motion, oscillations, orbital_motion, fluid_flow, double_pendulum
+from modules.electrodynamics import electric_field, lorentz_force, rlc_circuits,em_wave_propagation
+from modules.nuclear import radioactive_decay, binding_energy, nuclear_fission
+from modules.waves_optics import wave_interference, lens_optics
+from modules.thermodynamics import ideal_gas
+from modules.astrophysics import expanding_universe
 from modules.atomic_physics import atomic_physics
-from modules.modern_physics import double_slit
-
+from modules.modern_physics import double_slit, particle_in_a_box, quantum_tunneling, special_relativity,be_the_observer
+from modules.Waves import wave_superposition, fourier_optics
+from modules.data_analysis import physics_dashboard
+from utils.canvas import show_canvas
 
 st.set_page_config(
     page_title="Interactive Physics Lab",
     page_icon="🧪",
     layout="wide"
 )
+
+
+def show_views(title, script, detailed_lab):
+    view = st.segmented_control("View", ["Interactive", "Detailed lab"], default="Interactive", key=f"view_{title}")
+    if view == "Detailed lab":
+        detailed_lab()
+    else:
+        st.title(title)
+        show_canvas(Path(__file__).parent / "modules" / script)
 
 
 def show_home():
@@ -29,7 +45,7 @@ def show_home():
 
     st.markdown("## Explore Physics by Category")
 
-    col1, col2, col3 = st.columns(3)
+    col1, col2, col3 , col4= st.columns(4)
 
     with col1:
         st.markdown(
@@ -39,6 +55,10 @@ def show_home():
             - Oscillations  
             - Orbital Motion  
             - Fluid Flow
+            - Double Pendulum
+
+            ### Thermodynamics
+            - Ideal Gas
             """
         )
 
@@ -48,6 +68,7 @@ def show_home():
             ### Electrodynamics
             - Electric Field  
             - Lorentz Force
+            - LCR Circuit
             """
         )
 
@@ -58,8 +79,24 @@ def show_home():
             - Atomic Transitions  
             - Double Slit  
             - Nuclear Simulations
+            - Quantum Tunnelling
+
+            ### Astrophysics and Cosmology
+            - Expanding Universe
             """
         )
+
+    with col4:
+        st.markdown(
+            """
+            ### Waves
+            - Wave Superposition & Standing Waves
+            - Fourier Optics
+            - Wave Interference
+            - Lenses and Images
+            """
+        )
+
 
     st.markdown("---")
 
@@ -129,7 +166,11 @@ elif main_page == "Simulations":
             "Electrodynamics",
             "Nuclear Physics",
             "Atomic Physics",
-            "Modern Physics"
+            "Modern Physics",
+            "Waves",
+            "Thermodynamics",
+            "Astrophysics and Cosmology",
+            "Data Analysis"
         ]
     )
 
@@ -140,18 +181,21 @@ elif main_page == "Simulations":
                 "Projectile Motion",
                 "Oscillations",
                 "Orbital Motion",
-                "Fluid Flow"
+                "Fluid Flow",
+                "Double Pendulum"
             ]
         )
 
         if simulation == "Projectile Motion":
-            projectile_motion.run()
+            show_views("Projectile Motion", "mechanics/projectile_motion.js", projectile_motion.run)
         elif simulation == "Oscillations":
-            oscillations.run()
+            show_views("Oscillations", "mechanics/oscillations.js", oscillations.run)
         elif simulation == "Orbital Motion":
-            orbital_motion.run()
+            show_views("Orbital Motion", "mechanics/orbital_motion.js", orbital_motion.run)
         elif simulation == "Fluid Flow":
-            fluid_flow.run()
+            show_views("Fluid Flow", "mechanics/fluid_flow.js", fluid_flow.run)
+        elif simulation == "Double Pendulum":
+            double_pendulum.run()
 
     elif category == "Electrodynamics":
         simulation = st.sidebar.radio(
@@ -159,30 +203,38 @@ elif main_page == "Simulations":
             [
                 "Electric Field",
                 "Lorentz Force",
+                "LCR Circuit",
+                "EM Wave Propagation"
+
         
             ]
         )
 
         if simulation == "Electric Field":
-            electric_field.render()
+            show_views("Electric Field", "electrodynamics/electric_field.js", electric_field.render)
         elif simulation == "Lorentz Force":
-            lorentz_force.run()
-        # elif simulation == "Circuits":
-        #     circuits.run()
+            show_views("Lorentz Force", "electrodynamics/lorentz_force.js", lorentz_force.run)
+        elif simulation == "LCR Circuit":
+            show_views("LCR Circuit", "electrodynamics/circuits.js", rlc_circuits.run)
+        elif simulation == "EM Wave Propagation":
+            show_views("EM Wave Propagation", "electrodynamics/em_wave_propagation.js", em_wave_propagation.run)
 
     elif category == "Nuclear Physics":
         simulation = st.sidebar.radio(
             "Choose a simulation",
             [
                 "Radioactive Decay",
-                "Binding Energy"
+                "Binding Energy",
+                "Nuclear Fission"
             ]
         )
 
         if simulation == "Radioactive Decay":
-            radioactive_decay.run()
+            show_views("Radioactive Decay", "nuclear/radioactive_decay.js", radioactive_decay.run)
         elif simulation == "Binding Energy":
-            binding_energy.run()
+            show_views("Binding Energy", "nuclear/binding_energy.js", binding_energy.run)
+        elif simulation == "Nuclear Fission":
+            show_views("Nuclear Fission", "nuclear/nuclear_fission.js", nuclear_fission.run)
 
     elif category == "Atomic Physics":
         simulation = st.sidebar.radio(
@@ -193,15 +245,82 @@ elif main_page == "Simulations":
         )
 
         if simulation == "Atomic Transitions":
-            atomic_physics.run()
+            show_views("Atomic Transitions", "atomic_physics/atomic_physics.js", atomic_physics.run)
 
     elif category == "Modern Physics":
         simulation = st.sidebar.radio(
             "Choose a simulation",
             [
-                "Double Slit"
+                "Double Slit",
+                "Quantum Tunnelling",
+                "Particle in a Box",
+                "Special Relativity",
+                "Be the Observer"
             ]
         )
 
         if simulation == "Double Slit":
-            double_slit.run()
+            show_views("Double Slit", "modern_physics/double_slit.js", double_slit.run)
+        elif simulation == "Quantum Tunnelling":
+            show_views("Quantum Tunnelling", "modern_physics/quantum_tunnelling.js", quantum_tunneling.run)
+        elif simulation == "Particle in a Box":
+            show_views("Particle in a Box", "modern_physics/particle_in_a_box.js", particle_in_a_box.run)
+        elif simulation == "Special Relativity":
+            show_views("Special Relativity", "modern_physics/special_relativity.js", special_relativity.run)
+        elif simulation == "Be the Observer":
+            show_views("Be the Observer", "modern_physics/be_the_observer.js", be_the_observer.run)
+
+    
+    elif category == "Waves":
+        simulation = st.sidebar.radio(
+            "Choose a simulation",
+            [
+                "Waves Superposition",
+                "Fourier Optics",
+                "Wave Interference",
+                "Lenses and Images"
+            ]
+        )
+
+        if simulation == "Waves Superposition":
+            show_views("Waves Superposition", "Waves/wave_superposition.js", wave_superposition.run)
+        elif simulation == "Fourier Optics":
+            show_views("Fourier Optics", "Waves/fourier_optics.js", fourier_optics.run)
+        elif simulation == "Wave Interference":
+            wave_interference.run()
+        elif simulation == "Lenses and Images":
+            lens_optics.run()
+
+    elif category == "Thermodynamics":
+        simulation = st.sidebar.radio(
+            "Choose a simulation",
+            [
+                "Ideal Gas"
+            ]
+        )
+
+        if simulation == "Ideal Gas":
+            ideal_gas.run()
+
+    elif category == "Astrophysics and Cosmology":
+        simulation = st.sidebar.radio(
+            "Choose a simulation",
+            [
+                "Expanding Universe"
+            ]
+        )
+
+        if simulation == "Expanding Universe":
+            expanding_universe.run()
+
+
+    elif category == "Data Analysis":
+        simulation = st.sidebar.radio(
+            "Choose a simulation",
+            [
+                "Physics Data Dashboard"
+            ]
+        )
+
+        if simulation == "Physics Data Dashboard":
+            physics_dashboard.run()

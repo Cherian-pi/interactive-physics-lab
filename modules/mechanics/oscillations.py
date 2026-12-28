@@ -399,9 +399,9 @@ def run_simple_pendulum(sim_time, time_window):
     st.markdown(
         r"""
 This section uses the nonlinear equation
-\[
+$$
 \ddot{\theta}+\frac{g}{L}\sin\theta=0
-\]
+$$
 so the motion remains valid even for larger angles.
 """
     )
@@ -509,9 +509,9 @@ def run_damped_oscillator(sim_time, time_window):
     st.markdown(
         r"""
 This section models a damped spring–mass system:
-\[
+$$
 m\ddot{x}+c\dot{x}+kx=0
-\]
+$$
 """
     )
 

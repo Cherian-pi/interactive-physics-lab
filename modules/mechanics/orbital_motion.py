@@ -75,7 +75,8 @@ def choose_si_scale(values, quantity: str):
     chosen_scale, chosen_unit = options[0]
     for scale, unit in options:
         scaled = max_abs / scale if scale != 0 else max_abs
-        if 0.1 <= scaled < 1000:
+        limit = 1e7 if unit == "km" else 1000
+        if 0.1 <= scaled < limit:
             chosen_scale, chosen_unit = scale, unit
             break
         chosen_scale, chosen_unit = scale, unit
@@ -842,7 +843,7 @@ def run():
 
     st.markdown(
         r"""
-This simulation runs in **real time from** \(t=0\).
+This simulation runs in **real time from** $t=0$.
 
 - In **General Orbit** mode, you explore circular, elliptical, and escaping trajectories.
 - In **Escape Velocity Explorer** mode, you choose launch speed and direction and the app shows whether the object is **bound**, **marginal**, or **escaping**.
@@ -1364,7 +1365,7 @@ This simulation runs in **real time from** \(t=0\).
             st.markdown(
                 r"""
 - If **v / v_escape < 1**, the object is usually bound and may fall back or remain on a closed path.
-- If **v / v_escape \approx 1**, the motion is near the escape threshold.
+- If **v / v_escape ≈ 1**, the motion is near the escape threshold.
 - If **v / v_escape > 1**, the trajectory is unbound.
 - A **radial outward** launch shows the clearest escape/fall-back behaviour.
 - A **tangential** launch can still escape, but it may first curve around the body.
@@ -1377,9 +1378,9 @@ This simulation runs in **real time from** \(t=0\).
 - If the speed is lower than circular but still bound, the orbit becomes elliptical.
 - In an **elliptical orbit**, the object moves **fastest near periapsis** and **slowest near apoapsis**.
 - The speed change follows the **vis-viva equation**:
-  \[
+  $$
   v^2=\mu\left(\frac{2}{r}-\frac{1}{a}\right)
-  \]
+  $$
 - If the speed exceeds escape speed, the path becomes unbound.
 - A nonzero **vz(0)** creates a tilted 3D orbit.
 - In a clean numerical orbit, total energy and angular momentum should stay nearly constant.
