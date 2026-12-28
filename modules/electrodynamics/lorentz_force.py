@@ -534,7 +534,7 @@ def run():
 
     st.markdown(
         """
-This simulation is shown in **real time from** \(t=0\):
+This simulation is shown in **real time from** $t=0$:
 - the particle moves continuously,
 - the **blue arrow** is the velocity,
 - the **yellow arrow** is the instantaneous force,

@@ -1,0 +1,27 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #0a0c14; color: #d4d4d4; font: 14px/1.45 "Source Sans Pro", system-ui, sans-serif; }
+#lab { display: flex; flex-wrap: wrap; gap: 16px; padding: 14px; }
+#stage { flex: 1 1 560px; min-width: 0; }
+#panel { flex: 1 1 250px; max-width: 100%; }
+@media (min-width: 860px) { #panel { flex: 0 0 270px; } }
+canvas { display: block; width: 100%; border: 1px solid #262b3d; border-radius: 8px; background: #05060b; }
+#buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+button { font: inherit; color: #e8e8e8; background: #1b2032; border: 1px solid #38405c; border-radius: 6px; padding: 6px 14px; cursor: pointer; }
+button:hover { background: #28304a; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #ffc857; outline-offset: 2px; }
+#readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px; }
+.readout { background: #121624; border-radius: 6px; padding: 7px 10px; }
+.readout span { display: block; font-size: 12px; color: #9aa3b8; }
+.readout b { font-size: 17px; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; }
+.control { margin-bottom: 11px; }
+.control label { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
+.control output { color: #ffc857; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.control input[type=range] { width: 100%; accent-color: #4cc9f0; }
+.control select { width: 100%; font: inherit; color: #e8e8e8; background: #1b2032; border: 1px solid #38405c; border-radius: 6px; padding: 5px; }
+.control.check label { justify-content: flex-start; cursor: pointer; }
+#challenges { border-top: 1px solid #262b3d; padding-top: 10px; }
+#challenges h4 { margin: 0 0 6px; font-size: 14px; }
+.challenge { display: flex; gap: 8px; margin-bottom: 6px; color: #b4bccd; }
+.challenge i { flex: 0 0 16px; height: 16px; margin-top: 2px; border: 1px solid #56607e; border-radius: 4px; font: 12px/15px sans-serif; text-align: center; color: #0a0c14; }
+.challenge.done { color: #8ce99a; }
+.challenge.done i { background: #8ce99a; border-color: #8ce99a; }

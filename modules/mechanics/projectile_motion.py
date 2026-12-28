@@ -361,7 +361,7 @@ def make_live_figure(
     duration_ms = int(max(10, 35 / max(animation_speed, 0.1)))
 
     fig.update_layout(
-    title=dict(text="Real-Time Projectile Motion", x=0.5),
+    title=dict(text="Real-Time Projectile Motion", x=0.75, y=0.88),
     xaxis=axis_style("Horizontal distance x (m)", [-0.1 * x_pad, x_max + x_pad]),
     yaxis=axis_style("Vertical height y (m)", [-0.1 * y_pad, y_max + y_pad]),
     template="plotly_white",
