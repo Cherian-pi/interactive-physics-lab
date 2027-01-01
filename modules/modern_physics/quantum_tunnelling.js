@@ -80,7 +80,7 @@ function main() {
   clearHits();
 
   addPlayButton();
-  button("⟲ Fire again", fire);
+  button("Fire again", fire);
   button("Measure position", () => {
     let pick = Math.random(), i = 0;
     while (i < n - 1 && pick > 0) { pick -= (packet.re[i] ** 2 + packet.im[i] ** 2) * dx; i++; }

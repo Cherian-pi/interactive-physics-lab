@@ -817,7 +817,7 @@ def render_gate_1_fail(r: Dict) -> None:
     z, a = r["z"], r["a"]
     bea = r["bea"]
     fis_card(
-        "❌ Gate 1 failed — Mass number too small (A < 90)",
+        "Gate 1 failed — Mass number too small (A < 90)",
         f"{sym(z)}-{a} has A = {a}, far below the minimum mass (~90) needed for fission to release energy.<br><br>"
         f"BE/A for {sym(z)}-{a} = <strong>{bea:.3f} MeV</strong>. "
         "The binding energy per nucleon curve peaks near iron (A ≈ 56). For nuclei lighter than roughly A ≈ 90, "
@@ -834,7 +834,7 @@ def render_gate_2_fail(r: Dict) -> None:
     z, a = r["z"], r["a"]
     x = r["fissility"]
     fis_card(
-        f"❌ Gate 2 failed — Fissility parameter too low (Z²/A = {x:.2f} < 33)",
+        f"Gate 2 failed — Fissility parameter too low (Z²/A = {x:.2f} < 33)",
         f"The liquid-drop model fissility parameter x = Z²/A = {z}²/{a} = <strong>{x:.3f}</strong>.<br><br>"
         "For neutron-induced fission to occur, x must exceed roughly 33. "
         "Below this threshold, the Coulomb repulsion between the two emerging fragments is not strong enough "
@@ -852,7 +852,7 @@ def render_gate_3_fail(r: Dict) -> None:
     z, a = r["z"], r["a"]
     q = r["q_value"]
     fis_card(
-        f"❌ Gate 3 failed — Q-value is negative (Q = {q:.1f} MeV)",
+        f"Gate 3 failed — Q-value is negative (Q = {q:.1f} MeV)",
         f"SEMF calculation for {sym(z)}-{a} fission gives Q = <strong>{q:.1f} MeV</strong>. "
         "A negative Q means the total binding energy of the products is <em>less</em> than the parent — "
         "the reaction would consume energy rather than release it. "
@@ -868,7 +868,7 @@ def render_fissionable_warning(r: Dict) -> None:
     q = r["q_value"]
     sf = r["sym_fragments"]
     fis_card(
-        f"⚠️ {sym(z)}-{a} is fissionable — but NOT fissile",
+        f"{sym(z)}-{a} is fissionable — but NOT fissile",
         f"Fission is energetically possible (Q ≈ {q:.0f} MeV). "
         f"Most probable fragments: <strong>{sf[0]} + {sf[1]}</strong>.<br><br>"
         "However, this isotope cannot sustain a thermal-neutron chain reaction. "
@@ -888,7 +888,7 @@ def render_fissile_pass(r: Dict) -> None:
     nu = known["nu"] if known else 2.5
     sigma = known["sigma_f_barn"] if known else "?"
     fis_card(
-        f"✅ {sym(z)}-{a} is fissile — chain reaction possible",
+        f"{sym(z)}-{a} is fissile — chain reaction possible",
         f"All four physics gates passed.<br>"
         f"Q ≈ <strong>{q:.0f} MeV</strong> per fission event. "
         f"Most probable fragments: <strong>{sf[0]} + {sf[1]}</strong>.<br>"
@@ -904,7 +904,7 @@ def render_possible_note(r: Dict) -> None:
     q = r["q_value"]
     sf = r["sym_fragments"]
     fis_card(
-        f"⚠️ {sym(z)}-{a} — fission energetically possible but chain reaction unlikely",
+        f"{sym(z)}-{a} — fission energetically possible but chain reaction unlikely",
         f"Q ≈ {q:.0f} MeV. Most probable fragments: {sf[0]} + {sf[1]}.<br><br>"
         "Fissility x > 33 and Q > 0, so the reaction is not thermodynamically forbidden. "
         "However, this isotope does not appear in known fission databases, "
@@ -1442,7 +1442,7 @@ def draw_moderator_panel(assessment: Dict) -> None:
                  ha="right", va="top",
                  bbox=dict(boxstyle="round,pad=0.4", facecolor="#111827", alpha=0.85))
     else:
-        ax2.text(0.5, 0.5, "No neutrons in flight — press ▶ Play to start",
+        ax2.text(0.5, 0.5, "No neutrons in flight — press Play to start",
                  transform=ax2.transAxes, color="#94a3b8", fontsize=12,
                  ha="center", va="center")
 
@@ -1511,7 +1511,7 @@ def draw_population_graph(assessment: Dict) -> None:
 def render_element_selector() -> Tuple[int, int]:
     """Sidebar: element Z selector + isotope A selector."""
     with st.sidebar:
-        st.header("☢ Fission Reactor")
+        st.header("Fission Reactor")
         st.caption("Select any element and isotope.")
 
         z = st.slider("Proton number Z (element)", 1, 103, key=sk("selected_z"))
@@ -1552,7 +1552,7 @@ def render_element_selector() -> Tuple[int, int]:
         st.markdown(f"**BE/A:** `{semf_bea(a, z):.3f} MeV`")
 
         st.markdown("---")
-        if st.button("⚛ Launch Fission Reactor", key=sk("launch_btn"),
+        if st.button("Launch Fission Reactor", key=sk("launch_btn"),
                      use_container_width=True, type="primary"):
             assessment = assess_fission(z, a)
             st.session_state[sk("assessment")] = assessment
@@ -1584,12 +1584,12 @@ def render_element_selector() -> Tuple[int, int]:
                           help="< 1: sub-critical  |  = 1: critical  |  > 1: super-critical")
 
                 c1, c2 = st.columns(2)
-                if c1.button("▶ Play", use_container_width=True, key=sk("play")):
+                if c1.button("Play", use_container_width=True, key=sk("play")):
                     st.session_state[sk("sim_running")] = True
-                if c2.button("⏸ Pause", use_container_width=True, key=sk("pause")):
+                if c2.button("Pause", use_container_width=True, key=sk("pause")):
                     st.session_state[sk("sim_running")] = False
 
-                if st.button("↺ Reset reactor", use_container_width=True, key=sk("reset")):
+                if st.button("Reset reactor", use_container_width=True, key=sk("reset")):
                     n_nuclei = 120
                     st.session_state[sk("sim_state")] = _default_sim_state(n_nuclei, assessment)
                     st.session_state[sk("sim_running")] = False
@@ -1603,11 +1603,11 @@ def render_assessment(assessment: Dict) -> None:
     gate = assessment["gate"]
     cat = assessment["category"]
 
-    st.markdown("### ⚛ Physics gates")
+    st.markdown("### Physics gates")
     # Always show gate 1 result
     g1_pass = assessment["a"] >= 90
     st.markdown(
-        f"{'✅' if g1_pass else '❌'} **Gate 1 — Mass number:**  A = {assessment['a']}  "
+        f"{'Pass' if g1_pass else 'Fail'}: **Gate 1 — Mass number:**  A = {assessment['a']}  "
         f"{'≥ 90 ✓' if g1_pass else '< 90  — too light for fission'}"
     )
     if gate == "light":
@@ -1618,7 +1618,7 @@ def render_assessment(assessment: Dict) -> None:
     x = assessment["fissility"]
     g2_pass = x >= 33
     st.markdown(
-        f"{'✅' if g2_pass else '❌'} **Gate 2 — Fissility (Z²/A):**  x = {x:.3f}  "
+        f"{'Pass' if g2_pass else 'Fail'}: **Gate 2 — Fissility (Z²/A):**  x = {x:.3f}  "
         f"{'≥ 33 ✓' if g2_pass else '< 33  — Coulomb repulsion insufficient'}"
     )
     if gate == "fissility":
@@ -1630,7 +1630,7 @@ def render_assessment(assessment: Dict) -> None:
     g3_pass = q is not None and q >= 0
     sf = assessment["sym_fragments"] or ("?", "?")
     st.markdown(
-        f"{'✅' if g3_pass else '❌'} **Gate 3 — Q-value:**  Q = {q:.1f} MeV  "
+        f"{'Pass' if g3_pass else 'Fail'}: **Gate 3 — Q-value:**  Q = {q:.1f} MeV  "
         f"{'> 0 — energy released ✓' if g3_pass else '< 0 — energy required'}"
     )
     st.markdown(f"   Most probable fragments: **{sf[0]}** + **{sf[1]}** + 2n")
@@ -1641,10 +1641,10 @@ def render_assessment(assessment: Dict) -> None:
     # Gate 4
     g4_pass = cat in ("fissile",)
     g4_label = {
-        "fissile": "✅ Fissile — sustains thermal chain reaction",
-        "fissionable": "⚠️  Fissionable — fast neutrons only, no thermal chain",
-        "possible": "⚠️  Energetically possible — no chain reaction expected",
-    }.get(cat, "❌ Unknown")
+        "fissile": "Fissile — sustains thermal chain reaction",
+        "fissionable": "Fissionable — fast neutrons only, no thermal chain",
+        "possible": "Energetically possible — no chain reaction expected",
+    }.get(cat, "Unknown")
     st.markdown(f"**Gate 4 — Neutron economy:** {g4_label}")
 
     # Final verdict
@@ -1652,7 +1652,7 @@ def render_assessment(assessment: Dict) -> None:
     if cat == "fissile":
         render_fissile_pass(assessment)
         _draw_bea_curve_with_marker(assessment["z"], assessment["a"], "fissile — launch reactor above")
-        st.markdown("#### 📊 Fragment mass yield distribution")
+        st.markdown("#### Fragment mass yield distribution")
         fis_card(
             "Why the double hump?",
             "Fission fragments are not split evenly. Quantum shell effects favour fragments near "
@@ -1664,7 +1664,7 @@ def render_assessment(assessment: Dict) -> None:
     elif cat == "fissionable":
         render_fissionable_warning(assessment)
         draw_single_fission_event(assessment)
-        st.markdown("#### 📊 Fragment mass yield distribution")
+        st.markdown("#### Fragment mass yield distribution")
         fis_card(
             "Fragment distribution for fast-neutron fission",
             "Even though this isotope requires fast neutrons, the fragment yield distribution "
@@ -1693,7 +1693,7 @@ def render_live_reactor(assessment: Dict) -> None:
         k_eff = st.session_state.get(sk("k_eff"), 0.95) if cat == "fissile" else 1.0
         advance_sim(0.12, k_eff)
 
-    st.markdown("### 🔬 Live reactor simulation")
+    st.markdown("### Live reactor simulation")
 
     # ── Metrics row ───────────────────────────────────────────────────────────
     m1, m2, m3, m4 = st.columns(4)
@@ -1703,7 +1703,7 @@ def render_live_reactor(assessment: Dict) -> None:
     m4.metric("Free neutrons", len(ss["neutron_particles"]))
 
     # ── Chain scene — full width, tall ───────────────────────────────────────
-    st.markdown("#### ⚛ Reaction scene")
+    st.markdown("#### Reaction scene")
     fis_card(
         "Live chain reaction view",
         "Orange dots = intact fissile nuclei · Ghost circles = fissioned sites · "
@@ -1713,7 +1713,7 @@ def render_live_reactor(assessment: Dict) -> None:
     draw_chain_scene(assessment)
 
     # ── Population graph — full width ─────────────────────────────────────────
-    st.markdown("#### 📈 Population & neutron history")
+    st.markdown("#### Population & neutron history")
     fis_card(
         "Nucleus population over time",
         "Left graph: intact vs fissioned nuclei. "
@@ -1724,7 +1724,7 @@ def render_live_reactor(assessment: Dict) -> None:
 
     # ── Moderator panel — full width, two rows ────────────────────────────────
     st.markdown("---")
-    st.markdown("#### 🌡️ Neutron energy spectrum & moderator physics")
+    st.markdown("#### Neutron energy spectrum & moderator physics")
     moderator_name = ss.get("moderator", "None (bare core)")
     mod = MODERATOR_PRESETS.get(moderator_name, MODERATOR_PRESETS["None (bare core)"])
     fis_card(
@@ -1742,7 +1742,7 @@ def render_live_reactor(assessment: Dict) -> None:
     # ── Energy breakdown — Step 3 ─────────────────────────────────────────────
     if ss["total_fissioned"] > 0:
         st.markdown("---")
-        st.markdown("#### ⚡ Energy breakdown")
+        st.markdown("#### Energy breakdown")
         fis_card(
             "Where does the 200 MeV go?",
             "Each fission event releases ~200 MeV distributed across five channels. "
@@ -1757,7 +1757,7 @@ def render_live_reactor(assessment: Dict) -> None:
     # ── Fragment distribution — full width ────────────────────────────────────
     if ss["total_fissioned"] > 0:
         st.markdown("---")
-        st.markdown("#### 📊 Fragment yield distribution")
+        st.markdown("#### Fragment yield distribution")
         fis_card(
             "Predicted fragment mass distribution",
             f"Based on SEMF + shell-model heuristics for {assessment['isotope']}. "
@@ -1771,7 +1771,7 @@ def render_live_reactor(assessment: Dict) -> None:
 # ── Entry point ───────────────────────────────────────────────────────────────
 def run() -> None:
     inject_style()
-    st.title("☢ Nuclear Fission Reactor")
+    st.title("Nuclear Fission Reactor")
     st.caption(
         "Choose any element from the periodic table, select an isotope, and put it in the reactor. "
         "Four sequential physics gates determine whether fission is possible — "
@@ -1786,7 +1786,7 @@ def run() -> None:
     assessment = st.session_state.get(sk("assessment"))
     if not st.session_state.get(sk("reactor_triggered")) or assessment is None:
         st.info(
-            "👈 Select an element and isotope in the sidebar, "
+            "Select an element and isotope in the sidebar, "
             "then press **Launch Fission Reactor** to begin."
         )
         return

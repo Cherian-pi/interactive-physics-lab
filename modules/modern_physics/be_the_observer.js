@@ -17,7 +17,7 @@ function main() {
   const rate = slider("Playback speed", 0.2, 3, 0.1, 1, "×");
   function restart() { t = -Infinity; play(true); }
   addPlayButton();
-  button("⟲ Strike again", restart);
+  button("Strike again", restart);
   button("Sit in the middle", () => { seat.set(0); restart(); });
 
   const e = () => trainEvents(beta.value, L0.value, seat.value), S = 62;

@@ -245,6 +245,8 @@ PERSON = Path.make_compound_path(
 )
 BULB_BASE = Path([(-0.2, -0.5), (0.2, -0.5), (0.2, -0.95), (-0.2, -0.95), (-0.2, -0.5)])
 
+BOLT = Path([(0.15, 1.0), (-0.45, -0.1), (-0.05, -0.1), (-0.2, -1.0), (0.45, 0.2), (0.05, 0.2), (0.4, 1.0), (0.15, 1.0)])
+
 
 def draw_person(ax, x, y, size, zorder):
     ax.plot(x, y, marker=PERSON, markersize=size, color="#d97706", markeredgewidth=0, zorder=zorder)
@@ -256,8 +258,12 @@ def draw_bulb(ax, x, y, size, zorder):
     ax.plot(x, y, marker=BULB_BASE, markersize=size * 0.85, color="#64748b", markeredgewidth=0, zorder=zorder)
 
 
+def draw_bolt(ax, x, y, size, zorder):
+    ax.plot(x, y, marker=BOLT, markersize=size, color="#facc15", markeredgecolor="#a16207", zorder=zorder)
+
+
 def draw_lightning(ax, x, y, label):
-    ax.text(x, y, "⚡", fontsize=34, ha="center", va="center", zorder=10)
+    draw_bolt(ax, x, y, 34, 10)
     ax.text(x, y + 0.45, label, fontsize=9, ha="center", color="#334155")
 
 
@@ -404,7 +410,7 @@ def draw_inside_train_view(beta, L0, obs_frac, t):
 
     # Back lightning and signal
     if t >= back_event_time:
-        ax.text(x_back_screen, 1.2, "⚡", fontsize=42, ha="center", va="center", zorder=12)
+        draw_bolt(ax, x_back_screen, 1.2, 42, 12)
         ax.text(x_back_screen, 1.75, "back lightning", ha="center", fontsize=9)
 
         denom = max(ev["t_back_arr_t"] - back_event_time, 1e-9)
@@ -428,7 +434,7 @@ def draw_inside_train_view(beta, L0, obs_frac, t):
 
     # Front lightning and signal
     if t >= front_event_time:
-        ax.text(x_front_screen, 1.2, "⚡", fontsize=42, ha="center", va="center", zorder=12)
+        draw_bolt(ax, x_front_screen, 1.2, 42, 12)
         ax.text(x_front_screen, 1.75, "front lightning", ha="center", fontsize=9)
 
         denom = max(ev["t_front_arr_t"] - front_event_time, 1e-9)
@@ -549,7 +555,7 @@ def run():
     st.markdown(
         """
         <div class="bto-hero">
-            <h2>🚆 Be the Observer: Relativity of Simultaneity</h2>
+            <h2>Be the Observer: Relativity of Simultaneity</h2>
             <p>
             Watch the same lightning experiment from the platform and from inside the train.
             The train view is first-person: you are the observer inside the carriage.
@@ -619,15 +625,15 @@ def run():
         col1, col2 = st.columns(2)
 
         with col1:
-            if st.button("▶ Play", width="stretch"):
+            if st.button("Play", width="stretch"):
                 st.session_state.bto_playing = True
                 st.session_state.bto_last = time.time()
 
         with col2:
-            if st.button("⏸ Pause", width="stretch"):
+            if st.button("Pause", width="stretch"):
                 st.session_state.bto_playing = False
 
-        if st.button("↺ Reset", width="stretch"):
+        if st.button("Reset", width="stretch"):
             st.session_state.bto_t = t_min
             st.session_state.bto_playing = False
             st.session_state.bto_last = time.time()
@@ -663,13 +669,13 @@ def run():
     with right:
         view = st.radio(
             "View mode",
-            ["🚆 Observer scene", "📈 Spacetime diagram", "🧠 Physics explanation"],
+            ["Observer scene", "Spacetime diagram", "Physics explanation"],
             horizontal=True,
             key="bto_view",
             label_visibility="collapsed",
         )
 
-        if view == "🚆 Observer scene":
+        if view == "Observer scene":
             if frame == "Train observer":
                 fig = draw_inside_train_view(beta, L0, obs_frac, st.session_state.bto_t)
             else:
@@ -692,7 +698,7 @@ def run():
                 time.sleep(0.035)
                 st.rerun()
 
-        elif view == "📈 Spacetime diagram":
+        elif view == "Spacetime diagram":
             fig = draw_spacetime(beta, L0, obs_frac, frame)
             st.pyplot(fig, width="stretch")
             plt.close(fig)
@@ -736,9 +742,9 @@ def run():
 
                 ### Important distinction
 
-                - ⚡ means the **event itself happened**
-                - 💡 means the **light signal is travelling**
-                - 🧍 means the **observer receives information**
+                - The lightning bolt means the **event itself happened**
+                - The light bulb means the **light signal is travelling**
+                - The person means the **observer receives information**
 
                 The observer seeing the light and the event happening are not the same thing.
                 That is the main physics point.

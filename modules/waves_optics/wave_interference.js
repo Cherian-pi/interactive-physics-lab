@@ -34,7 +34,7 @@ function main() {
   place(2);
 
   addPlayButton();
-  button("⟲ Reset sources", () => { place(count.value); });
+  button("Reset sources", () => { place(count.value); });
   for (let k = 0; k < 6; k++) {
     handle(() => sources[k] ? [sources[k].x, sources[k].y] : null,
       (x, y) => { sources[k].x = x; sources[k].y = Math.min(tankH, y); stale = true; });

@@ -29,7 +29,7 @@ function main() {
   const slow = slider("Playback", 5, 100, 5, 25, "ms per s");
 
   addPlayButton();
-  button("⟲ Reset", reset);
+  button("Reset", reset);
   const switchButton = button("Move switch to discharge", () => {
     closed = !closed;
     switchButton.textContent = closed ? "Move switch to discharge" : "Move switch to battery";

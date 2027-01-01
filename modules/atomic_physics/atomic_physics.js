@@ -25,7 +25,7 @@ function main() {
   }
   button("Drop one level", () => jump(Math.max(1, n - 1)));
   button("Drop to ground", () => jump(1));
-  button("💡 Flash the lamp", () => {
+  button("Flash the lamp", () => {
     for (let up = n + 1; up <= TOP; up++) if (Math.abs(photonBetween(up, n, z()).nm / lamp.value - 1) < 0.005) { jump(up); return; }
     photons.push({ d: 0, nm: lamp.value, out: false, miss: true });
     last = { miss: true };

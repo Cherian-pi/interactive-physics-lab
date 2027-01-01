@@ -28,7 +28,7 @@ function main() {
   }
   reset();
   addPlayButton();
-  button("⟲ New sample", () => { reset(); play(true); });
+  button("New sample", () => { reset(); play(true); });
 
   const P = { x: 500, y: 60, w: 370, h: 330 };
   handle(() => [P.x + guess / span() * P.w, P.y + P.h], x => { guess = Math.max(0, Math.min(1, (x - P.x) / P.w)) * span(); }, 30);

@@ -6,7 +6,7 @@ from utils.canvas import show_canvas
 
 
 def run():
-    st.title("🌊 Wave Interference")
+    st.title("Wave Interference")
     st.markdown("Drag the sources and the probe around the ripple tank to find where waves add and where they cancel.")
 
     show_canvas(Path(__file__).with_name("wave_interference.js"))

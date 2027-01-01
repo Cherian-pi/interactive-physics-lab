@@ -352,7 +352,7 @@ def render_transition_summary(n_initial: int, n_final: int, mode: str, z: int = 
 def run():
     init_atomic_state()
 
-    st.title("⚛️ Atomic Physics Explorer")
+    st.title("Atomic Physics Explorer")
     st.markdown(
         """
 Explore the **hydrogen atom** through the Bohr model with a more interactive lab-style UI:
@@ -466,10 +466,10 @@ Explore the **hydrogen atom** through the Bohr model with a more interactive lab
                 key="atomic_absorption_n_final",
             )
 
-        pick_right.button("▶ Play", key="atomic_btn_play", on_click=atomic_play)
-        pick_far.button("⏸ Pause", key="atomic_btn_pause", on_click=atomic_pause)
+        pick_right.button("Play", key="atomic_btn_play", on_click=atomic_play)
+        pick_far.button("Pause", key="atomic_btn_pause", on_click=atomic_pause)
         reset_col, spacer_col = st.columns([0.24, 0.76])
-        reset_col.button("↺ Reset", key="atomic_btn_reset", on_click=atomic_reset)
+        reset_col.button("Reset", key="atomic_btn_reset", on_click=atomic_reset)
 
         if not st.session_state.atomic_anim_playing:
             manual_progress = st.slider(

@@ -6,7 +6,7 @@ from utils.canvas import show_canvas
 
 
 def run():
-    st.title("🔥 Ideal Gas and Kinetic Theory")
+    st.title("Ideal Gas and Kinetic Theory")
     st.markdown("Compress and heat a box of colliding particles, and watch pressure and temperature emerge from their motion.")
 
     show_canvas(Path(__file__).with_name("ideal_gas.js"))

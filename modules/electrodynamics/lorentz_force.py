@@ -610,17 +610,23 @@ This simulation is shown in **real time from** $t=0$:
         Bx0, By0, Bz0 = 0.0, 0.0, 1e-3
         vx0, vy0, vz0 = 8e4, 0.0, 5e4
 
+    if "lorentz_ex" not in st.session_state or (preset != st.session_state.get("lorentz_choice") and preset != "Custom"):
+        starts = {"ex": Ex0, "ey": Ey0, "ez": Ez0, "bx": Bx0, "by": By0, "bz": Bz0, "vx0": vx0, "vy0": vy0, "vz0": vz0}
+        for name, start in starts.items():
+            st.session_state[f"lorentz_{name}"] = float(start)
+    st.session_state["lorentz_choice"] = preset
+
     st.sidebar.markdown("---")
     st.sidebar.header("Electric field")
-    Ex = st.sidebar.number_input("Eₓ (V/m)", value=float(Ex0), format="%.3e", key="lorentz_ex")
-    Ey = st.sidebar.number_input("Eᵧ (V/m)", value=float(Ey0), format="%.3e", key="lorentz_ey")
-    Ez = st.sidebar.number_input("E along z, Ez (V/m)", value=float(Ez0), format="%.3e", key="lorentz_ez")
+    Ex = st.sidebar.number_input("Eₓ (V/m)", format="%.3e", key="lorentz_ex")
+    Ey = st.sidebar.number_input("Eᵧ (V/m)", format="%.3e", key="lorentz_ey")
+    Ez = st.sidebar.number_input("E along z, Ez (V/m)", format="%.3e", key="lorentz_ez")
 
     st.sidebar.markdown("---")
     st.sidebar.header("Magnetic field")
-    Bx = st.sidebar.number_input("Bₓ (T)", value=float(Bx0), format="%.3e", key="lorentz_bx")
-    By = st.sidebar.number_input("Bᵧ (T)", value=float(By0), format="%.3e", key="lorentz_by")
-    Bz = st.sidebar.number_input("B along z, Bz (T)", value=float(Bz0), format="%.3e", key="lorentz_bz")
+    Bx = st.sidebar.number_input("Bₓ (T)", format="%.3e", key="lorentz_bx")
+    By = st.sidebar.number_input("Bᵧ (T)", format="%.3e", key="lorentz_by")
+    Bz = st.sidebar.number_input("B along z, Bz (T)", format="%.3e", key="lorentz_bz")
 
     st.sidebar.markdown("---")
     st.sidebar.header("Initial position")
@@ -630,9 +636,9 @@ This simulation is shown in **real time from** $t=0$:
 
     st.sidebar.markdown("---")
     st.sidebar.header("Initial velocity")
-    vx0_user = st.sidebar.number_input("vₓ(0) (m/s)", value=float(vx0), format="%.3e", key="lorentz_vx0")
-    vy0_user = st.sidebar.number_input("vᵧ(0) (m/s)", value=float(vy0), format="%.3e", key="lorentz_vy0")
-    vz0_user = st.sidebar.number_input("vz(0) (m/s)", value=float(vz0), format="%.3e", key="lorentz_vz0")
+    vx0_user = st.sidebar.number_input("vₓ(0) (m/s)", format="%.3e", key="lorentz_vx0")
+    vy0_user = st.sidebar.number_input("vᵧ(0) (m/s)", format="%.3e", key="lorentz_vy0")
+    vz0_user = st.sidebar.number_input("vz(0) (m/s)", format="%.3e", key="lorentz_vz0")
 
     st.sidebar.markdown("---")
     st.sidebar.header("Animation")
@@ -683,7 +689,7 @@ This simulation is shown in **real time from** $t=0$:
     c1, c2, c3 = st.columns([1, 1, 1])
 
     with c1:
-        if st.button("▶ Play", key="lorentz_play_btn", width="stretch"):
+        if st.button("Play", key="lorentz_play_btn", width="stretch"):
             if st.session_state.lorentz_sim_time >= t_max:
                 reset_simulation(state0)
             st.session_state.lorentz_playing = True
@@ -691,12 +697,12 @@ This simulation is shown in **real time from** $t=0$:
             st.rerun()
 
     with c2:
-        if st.button("⏸ Pause", key="lorentz_pause_btn", width="stretch"):
+        if st.button("Pause", key="lorentz_pause_btn", width="stretch"):
             st.session_state.lorentz_playing = False
             st.rerun()
 
     with c3:
-        if st.button("⟲ Reset", key="lorentz_reset_btn", width="stretch"):
+        if st.button("Reset", key="lorentz_reset_btn", width="stretch"):
             if clear_trail:
                 reset_simulation(state0)
             else:

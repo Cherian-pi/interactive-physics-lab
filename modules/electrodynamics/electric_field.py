@@ -385,7 +385,7 @@ def plot_field_map(X, Y, Ex, Ey, V, Emag, charges, plot_range):
 # ------------------------------------------------------------
 def render_sidebar():
     with st.sidebar:
-        st.markdown("## ⚡ Electric Field Lab")
+        st.markdown("## Electric Field Lab")
 
         preset = st.selectbox(
             "Preset configuration",
@@ -600,7 +600,7 @@ A small circular region around each charge is masked in the plot to avoid diverg
 def render():
     init_state()
 
-    st.title("⚡ Electric Field and Equipotential Explorer")
+    st.title("Electric Field and Equipotential Explorer")
     st.write(
         "Build charge configurations, compare classic electrostatic patterns, and inspect the electric field and potential at any probe point."
     )

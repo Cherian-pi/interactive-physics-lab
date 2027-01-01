@@ -6,7 +6,7 @@ from utils.canvas import show_canvas
 
 
 def run():
-    st.title("🌌 Expanding Universe")
+    st.title("Expanding Universe")
     st.markdown("Choose what the universe is made of, then play its history from the beginning.")
 
     show_canvas(Path(__file__).with_name("expanding_universe.js"))

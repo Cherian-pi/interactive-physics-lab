@@ -6,7 +6,7 @@ from utils.canvas import show_canvas
 
 
 def run():
-    st.title("🔍 Lenses and Images")
+    st.title("Lenses and Images")
     st.markdown("Drag the object, the focal point and the screen to see how a thin lens forms an image.")
 
     show_canvas(Path(__file__).with_name("lens_optics.js"))

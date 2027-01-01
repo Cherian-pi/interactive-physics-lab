@@ -1,0 +1,566 @@
+# projectile-motion
+? With no air, which launch angle sends a ball furthest over flat ground? | 45° | 30° | 60° | It gives the best balance between time in the air and speed along the ground.
+? What happens to the sideways speed during the flight if there is no air? | It stays the same | It falls steadily | It grows as the ball drops | Gravity only pulls downwards, so nothing changes the sideways speed.
+? Why does the same throw go further on the Moon? | Gravity is weaker | There is no friction with the ground | The ball has less mass | Weaker gravity keeps the ball in the air for longer. Its mass has not changed.
+- Set the launch height to 0 and try 30° and 60° at the same speed. What do you notice about the two ranges? => They are the same. Angles that add up to 90° give equal ranges when there is no air.
+- Launch at 20 m/s and 45° on Earth. Work out the range using R = v² sin 2θ / g, then check it. => R = 400 / 9.8 = about 41 m.
+- Turn on air resistance. Name two ways the path changes. => It is shorter and lower, and it comes down more steeply than it went up.
+- Which part of the velocity is zero at the highest point? => The vertical part. The ball is still moving sideways.
+
+# forces-on-a-slope
+? A block sits still on a slope. How big is the friction? | Just enough to balance the pull down the slope | Always its largest possible value | Zero, because nothing moves | Static friction matches what is needed, up to a limit.
+? What decides the angle at which the block slips? | The grip between the surfaces | The mass of the block | The length of the slope | A heavier block is pulled harder but also grips harder, so mass cancels out.
+? What happens to the push from the ground as the slope gets steeper? | It gets smaller | It gets bigger | It stays equal to the weight | It equals mg cos θ, which shrinks as the angle grows.
+- Set the grip when still to 0.5. Tilt slowly and record the angle at which the block slips. => About 26.6°, because tan 26.6° = 0.5.
+- Repeat with twice the mass. What changes? => The forces double, but the slipping angle stays the same.
+- A 5 kg block sits on a 30° slope. How big is the part of its weight that pulls it down the slope? => 5 × 9.8 × sin 30° = about 25 N.
+- Why does the block speed up once it starts to slip? => Grip when sliding is less than grip when still, so friction drops below the pull down the slope.
+
+# oscillations
+? How does the time for one swing of a spring change if the mass is four times bigger? | It doubles | It is four times longer | It halves | The time goes as the square root of the mass, and √4 = 2.
+? What makes a small swing of a pendulum take longer? | A longer string | A heavier bob | A bigger push | For small swings only the length and gravity matter.
+? What is resonance? | A large swing when the driving matches the natural frequency | A swing that dies away quickly | Any swing with no friction | Each push arrives at the right moment, so the energy builds up.
+- Use a spring with m = 1 kg and k = 10 N/m. Work out T = 2π√(m/k) and compare it with the measured period. => About 2.0 s.
+- Slowly raise the damping. Describe how the motion changes. => The swings die away faster, until at critical damping it returns to rest without swinging.
+- Swing the pendulum through a wide angle. Is the period still the same as for a small swing? => No, it is longer. The simple formula only works for small swings.
+- Give one place where resonance is useful and one where it is a problem. => For example, useful in musical instruments or radio tuning, and a problem in bridges or machinery.
+
+# orbital-motion
+? When does a planet move fastest in its orbit? | When it is closest to its star | When it is furthest away | Its speed never changes | It falls towards the star and speeds up, then slows as it climbs away.
+? What does Kepler's second law say? | A line to the planet sweeps equal areas in equal times | All planets move at the same speed | All orbits are perfect circles | That is why the planet must hurry when it is close in.
+? What shape is a closed orbit? | An ellipse | A spiral | A figure of eight | A circle is just a special ellipse.
+- Make a nearly circular orbit. What is its eccentricity? => Close to 0.
+- Press "Speed up 5%" a few times. How does the orbit change? => It becomes larger and more stretched, and finally the planet escapes.
+- A planet orbits a star like the Sun at 4 times the Earth's distance. How long is its year? => T² = a³, so T = √64 = 8 years.
+- Why doesn't the planet fall into the star, even though gravity always pulls it inwards? => It is falling, but it moves sideways fast enough to keep missing.
+
+# circular-motion
+? Which way does the total force on a car point when it goes round a flat bend at a steady speed? | Towards the middle of the bend | Outwards | Forwards | The force must point inwards to keep turning the car.
+? You take the same bend at twice the speed. How much more force is needed? | Four times | Twice | Eight times | The force is mv²/r, so doubling v multiplies it by four.
+? How do banked bends help? | The push from the road helps turn the car | They make the car lighter | They remove gravity | Part of the road's push points towards the middle, so less grip is needed.
+- A car takes a bend of radius 50 m at 20 m/s. Work out its acceleration. => v²/r = 400 / 50 = 8 m/s² towards the middle.
+- Find the fastest safe speed on a flat road, then bank the road by 20°. What happens to that speed? => It goes up.
+- For a loop of radius 8 m, how high must the car start? => 2.5 × 8 = 20 m, if there is no friction.
+- Why do you feel heavy at the bottom of the loop? => The track must hold up your weight and also push you upwards to turn you, so it pushes harder.
+
+# fluid-flow
+? What happens to the pressure where a smooth flow speeds up? | It falls | It rises | It stays the same | This is Bernoulli's principle for steady flow with no friction.
+? What is a point where the flow stops called? | A stagnation point | A vortex | A sink | The two flows cancel there, so the speed is zero.
+? In this model, where does water in a vortex move fastest? | Close to the middle | Far from the middle | Equally fast everywhere | The speed falls as you move out from the centre.
+- Add a source to a uniform flow. Where does the flow stop? => At a point upstream of the source, where the flow from the source cancels the stream.
+- Move the probe towards a vortex. What happens to the speed and the pressure? => The speed rises and the pressure falls.
+- What does a sink do to nearby particles? => It draws them in and removes them.
+- Turn up the diffusion. How does the pattern of particles change? => It becomes blurred, because the particles also wander at random.
+
+# double-pendulum
+? What makes the double pendulum chaotic? | Tiny differences at the start grow very quickly | It moves at random | It has no rules | The motion follows exact laws, but small errors grow until prediction fails.
+? What happens to the total energy with no friction? | It stays the same | It slowly falls | It goes up and down | Energy moves between the arms and between height and speed, but the total is fixed.
+? When is a double pendulum easy to predict? | When the swings are small | When it is heavy | When it swings right over | Small swings are regular. Large ones are chaotic.
+- Start a big swing with twins that are 10⁻³ rad apart. Roughly how long is it before they separate? => Answers vary, but it is usually only a few seconds.
+- Make the starting difference a thousand times smaller. Do the twins stay together forever? => No. They stay together a little longer, then separate anyway.
+- Try a small swing. How is it different? => The twins stay close together and the motion looks regular.
+- How does this help explain why weather forecasts fail after a week or two? => We never know the starting weather exactly, and small errors grow in the same way.
+
+# coupled-pendulums
+? What happens when you pull only one of two joined pendulums? | The swing passes to the other one and back | Both swing together at once | The first keeps all the energy | The spring slowly hands the energy over.
+? What is special about a pure pattern, or normal mode? | Every bob keeps the same time | Only one bob moves | The energy grows | In a normal mode, no energy is passed around.
+? What does a stronger spring do to the hand-over? | Makes it faster | Makes it slower | Stops it | A stronger link passes the energy more quickly.
+- With two pendulums, time one full hand-over. Compare it with the value shown. => They should agree closely.
+- Which pattern leaves the spring unstretched? => Pattern 1, where both bobs swing together.
+- Why does pattern 2 swing faster than pattern 1? => The spring adds an extra pull towards the middle.
+- How many patterns do four joined pendulums have? => Four. There is one for each pendulum.
+
+# collisions-and-momentum
+? What is always conserved when two pucks collide and nothing else pushes them? | Total momentum | Kinetic energy | The speed of each puck | Kinetic energy can turn into heat and sound, but momentum cannot be lost.
+? A moving puck hits an identical still one head-on and bounces perfectly. What happens? | They swap speeds | Both stop | They move off together | The first stops dead and the second leaves with all of its speed.
+? Which collision loses the most kinetic energy? | One where they stick together | A perfectly bouncy one | A glancing bounce | Sticking together loses as much as conserving momentum allows.
+- Give the pucks equal masses and a bounciness of 1. Hit one head-on. Describe the result. => The moving puck stops and the other moves off at the same speed.
+- A 2 kg puck at 3 m/s hits a still 1 kg puck and they stick. What is their speed afterwards? => 6 / 3 = 2 m/s.
+- How much kinetic energy is lost in that crash? => Before: 9 J. After: 6 J. So 3 J is lost.
+- Where does the lost energy go? => Into heat, sound and bending the objects.
+
+# rolling-race
+? Which shape reaches the bottom first when all four roll without slipping? | The solid ball | The hoop | They all tie | It has the least of its mass far from the middle, so less energy goes into spinning.
+? Does a heavier ball of the same kind roll down faster? | No, mass makes no difference | Yes, always | Only on steep slopes | Mass cancels out, just as it does in free fall.
+? What happens on a slope with no grip at all? | Everything slides and ties | The hoop wins | Nothing moves | With no friction nothing spins, so all the energy goes into moving.
+- Write down the finishing order. What do the winners have in common? => Ball, disc, hollow ball, hoop. The winners keep more mass near the centre.
+- What share of a hoop's energy goes into spinning? => Half.
+- A solid ball accelerates at (5/7) g sin θ. Work this out for a 30° slope. => 0.714 × 9.8 × 0.5 = 3.5 m/s².
+- Would a tin of runny soup or a tin of solid dog food win? Explain. => The soup, because the liquid slides inside and does not have to spin much.
+
+# gyroscope
+? Why doesn't a fast gyroscope fall? | The twist from its weight turns the spin sideways | Spinning cancels gravity | The stand holds up the wheel | Gravity still acts, but it changes the direction of the spin rather than tipping the wheel over.
+? What happens to the slow turning if you double the spin? | It becomes half as fast | It doubles | It stays the same | More spin is harder to turn, so it moves round more slowly.
+? What is the slow turning called? | Precession | Friction | Resonance | The small nodding on top of it is called nutation.
+- Time one trip round at 2500 turns a minute, then at 5000. How do they compare? => The second takes about twice as long.
+- What happens with no spin? => The wheel simply swings down like a pendulum.
+- Lower the spin a lot. What new movement appears? => The wheel nods up and down as it goes round.
+- Name two things that use this effect. => For example, spinning tops, navigation instruments, satellites or a thrown rugby ball.
+
+# buoyancy-and-density
+? When does an object float? | When its average density is less than the liquid's | When it is light | When it is small | A huge ship floats and a tiny pebble sinks. Density is what counts.
+? How big is the upward push on an object in water? | The weight of the water it pushes aside | The weight of the object | The volume of the object | This is Archimedes' principle.
+? How can a steel ship float? | It is mostly full of air, so its average density is low | Steel is lighter than water | The sea pushes harder on metal | The hull pushes aside a large weight of water.
+- Drop a block with a density of 950 kg/m³ into fresh water. What percentage is under the surface? => About 95%, because 950 / 1000 = 0.95.
+- Ice has a density of about 917 kg/m³. How much of an ice block sits under fresh water? => About 92%.
+- Make iron float by hollowing it out. What average density do you need? => Less than 1000 kg/m³ for fresh water.
+- Why is it easier to float in the Dead Sea? => Very salty water is denser, so it gives a bigger upward push.
+
+# electric-field
+? Which way does the field point near a positive charge? | Away from it | Towards it | Round it in circles | It shows the push on a small positive charge.
+? You move twice as far from a single charge. What happens to the field? | It falls to a quarter | It halves | It stays the same | It follows an inverse square law.
+? What does it mean where field lines are close together? | The field is strong | The field is weak | The charge is moving | The spacing of the lines shows the strength.
+- Set up two equal positive charges. Where is the field zero? => Halfway between them, where the two pushes cancel.
+- Set up a dipole. What is the potential halfway between the charges? => Zero, although the field there is not zero.
+- Work out the field 10 cm from a 2 nC charge. (k = 9 × 10⁹) => 9×10⁹ × 2×10⁻⁹ / 0.01 = 1800 N/C.
+- At what angle do field lines cross equipotentials? => Always at right angles.
+
+# circuit-builder
+? Two identical bulbs are in series with a battery. How bright are they? | Dimmer than one bulb alone | The same as one bulb | Brighter than one bulb | They share the voltage, so each gets less.
+? One bulb in a parallel circuit breaks. What happens to the other? | It stays lit | It goes out | It gets much dimmer | It still has its own complete path to the battery.
+? What makes a short circuit dangerous? | The resistance is tiny, so a huge current flows | The battery voltage rises | The bulbs get too bright | The wires and battery can overheat and start a fire.
+- Build two 10 Ω bulbs in series with a 9 V battery. Predict the current, then check it. => 9 / 20 = 0.45 A.
+- Now put them in parallel. What current does the battery give? => 0.9 A through each, so 1.8 A in total. The sim reads slightly less because the battery has a little resistance.
+- Measure the voltage across each bulb in both circuits. => About 4.5 V each in series and about 9 V each in parallel.
+- Which arrangement is used for the lights in a house? Why? => Parallel. Each light gets full voltage and can be switched on its own.
+
+# capacitors
+? What happens to the capacitance if you move the plates closer? | It goes up | It goes down | It stays the same | It is ε₀A/d, so a smaller gap gives more.
+? A charged capacitor is disconnected and its plates are pulled apart. What happens? | The voltage rises | The charge leaks out | Nothing changes | The charge is trapped and the capacitance falls, so V = Q/C goes up.
+? How full is a charging capacitor after one time constant? | About 63% | 50% | 100% | After five time constants it is over 99% full.
+- With 200 cm² plates, a 1 mm air gap and 100 kΩ, what time constant is shown? => About 18 µs.
+- Double the resistance. What happens to the charging time? => It doubles, because the time constant is RC.
+- Put glass between the plates. What changes? => The capacitance goes up about 7 times, so it stores more charge at the same voltage.
+- Where does the extra energy come from when you pull the plates apart? => From you. The plates attract each other, so you do work to separate them.
+
+# magnetic-fields
+? What shape are the field lines round a straight wire? | Circles | Straight lines | Spirals | The field runs round the wire.
+? Two wires carry current in the same direction. What do they do? | Pull together | Push apart | Nothing | Currents in opposite directions push apart.
+? How can you make the field in a long coil stronger? | More turns in the same length | A wider coil | Turning it round | The field depends on the current and the number of turns per metre.
+- Measure the field 5 cm from a wire carrying 10 A. => About 40 µT.
+- Move the compass twice as far away. What happens to the field? => It halves.
+- Compare the field in the middle of a long coil with the field at its end. => At the end it is about half as strong.
+- How is the field of a coil like the field of a bar magnet? => Both have a north end and a south end, with lines looping round from one to the other.
+
+# lorentz-force
+? Can a steady magnetic field change the speed of a charged particle? | No, only its direction | Yes, it speeds it up | Yes, it slows it down | The force is always at right angles to the motion, so it does no work.
+? What does a stronger magnetic field do to the circle? | Makes it smaller | Makes it bigger | Turns it into a line | The radius is mv/qB.
+? How do a proton and an antiproton bend in the same field? | In opposite directions | In the same direction | Neither bends | They have opposite charges, so the forces are opposite.
+- Double the magnetic field. What happens to the radius? => It halves.
+- A proton moves at 1 × 10⁶ m/s in a 0.1 T field. Work out the radius. (m = 1.67×10⁻²⁷ kg, q = 1.6×10⁻¹⁹ C) => mv/qB = about 0.10 m.
+- Balance E and B so that the particle goes straight. What is its speed in terms of E and B? => v = E/B.
+- Give one use of bending charged particles. => For example, mass spectrometers, particle accelerators or old television tubes.
+
+# lcr-circuit
+? What happens to the current in a series LCR circuit at resonance? | It is as large as it can be | It is zero | It reverses | The effects of the coil and capacitor cancel, leaving only the resistance.
+? What happens at resonance if you lower the resistance? | The peak becomes sharper and taller | The peak becomes wider | The resonant frequency doubles | Less energy is lost in each cycle.
+? Which part of the circuit stores energy in a magnetic field? | The inductor | The resistor | The capacitor | The capacitor stores it in an electric field and the resistor turns it into heat.
+- Set L = 200 mH and C = 50 µF. Work out f = 1/(2π√(LC)) and check it. => About 50 Hz.
+- What is the phase between voltage and current at resonance? => Zero. They rise and fall together.
+- Go below the resonant frequency. Which leads, current or voltage? => The current leads, because the capacitor has the bigger effect.
+- How does this help a radio pick one station? => The circuit is tuned to respond strongly at one frequency and weakly at others.
+
+# em-wave-propagation
+? How do the electric and magnetic parts of a light wave line up? | At right angles to each other and to the direction of travel | Along the direction of travel | In the same direction as each other | Light is a transverse wave.
+? What stays the same when light enters glass? | Its frequency | Its speed | Its wavelength | It slows down and its wavelength shortens, but the frequency is fixed.
+? What is circular polarisation? | The electric field turns round as the wave travels | The wave moves in a circle | The wave has no electric field | It needs two equal parts that are a quarter of a cycle apart.
+- Set the frequency to 300 MHz. What is the wavelength in vacuum? => About 1 m.
+- Set the relative permittivity to 4. What happens to the speed and the wavelength? => Both halve.
+- What percentage of the energy is reflected in that case? => About 11%.
+- What settings give circularly polarised light? => Equal Ey and Ez amplitudes, with a phase of 90° or −90°.
+
+# electromagnetic-induction
+? When does a magnet make a voltage in a coil? | Only when the field through the coil is changing | Whenever it is inside the coil | Only when it is outside the coil | A magnet at rest gives no voltage, however strong it is.
+? How can you get a bigger voltage? | Move the magnet faster | Hold the magnet still inside | Use fewer turns | Faster changes, more turns and stronger magnets all help.
+? What does Lenz's law say? | The current opposes the change that made it | The current always flows clockwise | The voltage is always positive | That is why you must do work to generate electricity.
+- Rest the magnet in the middle of the coil. What do the flux and voltage read? => The flux is large and the voltage is zero.
+- Push the magnet through quickly. Describe the shape of the voltage graph. => A peak one way as it enters, then a peak the other way as it leaves.
+- Double the number of turns. What happens to the peak voltage? => It doubles, if the movement is the same.
+- Where does the electrical energy come from? => From the work done in moving the magnet.
+
+# radioactive-decay
+? What is a half-life? | The time for half the nuclei to decay | Half the time for all of them to decay | The time for one nucleus to decay | After each half-life, half of what was left remains.
+? Can we tell when one particular nucleus will decay? | No, only the chance | Yes, from its half-life | Yes, if it is heated | Decay is random, but large numbers follow a clear pattern.
+? How much is left after three half-lives? | One eighth | One third | One sixth | ½ × ½ × ½ = ⅛.
+- Run a sample for one half-life. Is exactly half left? => Usually close to half, but not exactly, because decay is random.
+- 25% of the carbon-14 is left in a sample. How old is it? (half-life 5730 years) => Two half-lives, or about 11 500 years.
+- Why does the curve look smoother with more nuclei? => Random ups and downs matter less when the numbers are large.
+- Name the three common types of radiation. => Alpha, beta and gamma.
+
+# binding-energy
+? Which nuclei are the most tightly bound? | Those near iron and nickel | The heaviest ones | The lightest ones | Binding energy per nucleon peaks there.
+? How does splitting a heavy nucleus release energy? | The pieces are more tightly bound | The pieces are heavier in total | It destroys protons | A little mass is lost and becomes energy.
+? Why do heavy nuclei need extra neutrons? | To add attraction without adding electric repulsion | To make them lighter | To balance the electrons | Protons push each other apart, so extra neutrons help hold them together.
+- Compare the binding energy per nucleon of He-4, Fe-56 and U-235. Which is highest? => Fe-56.
+- Can fusing two iron nuclei release energy? => No. The result would be less tightly bound.
+- What do you notice about N and Z for light stable nuclei? => They are roughly equal.
+- What is a "mass defect"? => A nucleus has less mass than its separate parts. The difference is the binding energy, by E = mc².
+
+# nuclear-fission
+? What does k = 1 mean in a reactor? | Each fission leads to exactly one more | The reactor is off | The reaction is growing | The power then stays steady.
+? What do control rods do? | Absorb neutrons | Speed up neutrons | Add fuel | Pushing them in slows the reaction.
+? What is the moderator for? | To slow the neutrons down | To cool the building | To stop radiation | Slow neutrons are much better at splitting uranium-235.
+- Pull the rods out slowly. What happens to k and the number of neutrons? => k rises. Once it passes 1, the number of neutrons grows.
+- Start with 10 neutrons and k = 2. How many are there after three steps? => 10 × 2 × 2 × 2 = 80.
+- Remove the moderator. What happens, and why? => The reaction dies away, because fast neutrons cause fewer fissions.
+- What does "SCRAM" do? => It pushes the rods fully in to shut the reactor down quickly.
+
+# nuclear-fusion
+? What must fuel be like for fusion? | Extremely hot | Very cold | Solid | The nuclei must move fast enough to get close despite their repulsion.
+? Which part of the fusion energy keeps the plasma hot? | The helium nuclei | The neutrons | The X-rays | Helium is charged and stays in the plasma, while the neutrons fly out.
+? What does "ignition" mean? | The plasma heats itself with no help | The first fusion happens | The magnets switch on | Its own fusion energy replaces all the heat it loses.
+- Raise the temperature. How does the fusion power change at first? => It rises very steeply.
+- Which three quantities make up the triple product? => Density, temperature and confinement time.
+- What are the products of deuterium and tritium fusing? => A helium nucleus and a neutron.
+- Give one advantage and one difficulty of fusion power. => For example, plentiful fuel and no long-lived spent fuel, but it is very hard to keep the plasma hot for long enough.
+
+# radiation-shielding
+? What is enough to stop alpha radiation? | A sheet of paper | Only thick lead | Nothing can stop it | Even a few centimetres of air will do.
+? Which radiation goes through materials most easily? | Gamma | Alpha | Beta | It has no charge and no mass, so it interacts less often.
+? Gamma rays pass through three half-thicknesses. How much is left? | One eighth | One third | None | Each half-thickness halves what is left.
+- Find the thickness of lead that halves the gamma rays. => About 5 to 6 mm for caesium-137.
+- What thickness of lead would let only a quarter through? => Twice as much, about 11 mm.
+- Move the counter further away. Why does the count fall? => The radiation spreads over a larger area. For alpha and beta, the air also stops some.
+- Why is an alpha source more dangerous inside the body than outside? => Skin stops it from outside, but inside it gives all its energy to nearby cells.
+
+# atomic-transitions
+? When does an atom give out light? | When an electron drops to a lower level | When an electron climbs up | When it loses an electron | The photon carries away the difference in energy.
+? Why does hydrogen only give out certain colours? | Its energy levels are fixed | It is a light gas | The lamp only has those colours | Only certain energy gaps exist, so only certain photons are possible.
+? Which jump gives hydrogen's red line? | 3 to 2 | 2 to 1 | 4 to 1 | Jumps down to level 2 make the visible lines.
+- Find the four visible lines of hydrogen. Which level do they all end on? => Level 2.
+- Work out the energy of a photon from level 3 to level 2. (E = −13.6/n² eV) => 3.40 − 1.51 = 1.89 eV.
+- Is light from a jump to level 1 visible? => No, it is ultraviolet.
+- How can we tell what a distant star is made of? => Each element has its own pattern of lines, and we can match them in the starlight.
+
+# rutherford-scattering
+? What did Rutherford's team find surprising? | A few alphas bounced back | All the alphas stopped | No alphas got through | It meant something tiny, heavy and charged was inside the atom.
+? Why do most alphas go almost straight through? | Atoms are mostly empty space | Alphas have no charge | The foil has holes in it | Very few pass close enough to a nucleus to be turned much.
+? Which way do the nucleus and the alpha push? | Apart, because both are positive | Together, because of gravity | They do not affect each other | Like charges repel.
+- Aim closer and closer to the centre. What happens to the angle? => It gets larger, up to nearly 180° for a head-on hit.
+- Switch to the plum pudding atom. What is different? => The alphas are hardly turned at all, and none bounce back.
+- Raise the alpha energy. Do they get closer to the nucleus or not as close? => Closer.
+- Why was gold a good choice for the foil? => It can be beaten very thin, and its nucleus has a large charge.
+
+# hydrogen-orbitals
+? What does an electron cloud show? | Where the electron is likely to be found | The path of the electron | The shape of the nucleus | Denser regions mean a higher chance.
+? Which orbital is round? | An s orbital | A p orbital | A d orbital | s orbitals look the same from every side.
+? What is a node? | A place where the electron is never found | The centre of the atom | The edge of the atom | The probability there is zero.
+- How many radial nodes does the 3s orbital have? => 2, from n − l − 1.
+- Describe the shape of a 2p orbital. => Two lobes on opposite sides of the nucleus.
+- What is the energy of the n = 2 level? => −13.6 / 4 = −3.4 eV.
+- What happens to the size of the cloud as n goes up? => It gets bigger.
+
+# double-slit
+? Single photons are sent through two slits. What builds up? | An interference pattern | Two bright lines only | An even glow | Each photon lands in one place, but the chances follow a wave.
+? What happens if you watch which slit each photon uses? | The stripes disappear | The stripes get sharper | Nothing changes | Knowing the path destroys the interference.
+? How can you spread the stripes further apart? | Move the slits closer together | Move the slits further apart | Use bluer light | The spacing is λL/d.
+- Work out the spacing for λ = 550 nm, d = 100 µm and L = 2 m. => 550×10⁻⁹ × 2 / 10⁻⁴ = 0.011 m, or 11 mm.
+- Fire photons slowly. When do you first notice stripes? => Answers vary, but usually after a few hundred photons.
+- Change from red to blue light. What happens to the stripes? => They move closer together.
+- Why is this experiment a problem for the idea that light is only a particle? => Simple particles would make two bright lines, not many stripes.
+
+# photoelectric-effect
+? Red light gives no electrons. What will help? | Light with a shorter wavelength | Brighter red light | Waiting longer | Each photon must carry enough energy by itself.
+? What does brighter light of the same colour do, if electrons are already coming out? | Gives more electrons | Gives faster electrons | Gives slower electrons | More photons means more electrons, but each has the same energy.
+? What is the work function? | The least energy needed to free an electron | The energy of a photon | The battery voltage | It depends on the metal.
+- Work out the energy of a 450 nm photon. (E = 1240/λ eV) => About 2.76 eV.
+- That photon hits a metal with a work function of 2.0 eV. What is the largest energy of the electrons? => 0.76 eV.
+- What stopping voltage would hold those electrons back? => 0.76 V.
+- Why did this convince people that light comes in packets? => A wave could build up energy slowly, but experiments show that dim light of the right colour works at once and bright light of the wrong colour never does.
+
+# compton-scattering
+? What happens to an X-ray's wavelength when it bounces off an electron? | It gets longer | It gets shorter | It never changes | The photon gives some energy to the electron.
+? What does the size of the change depend on? | The angle | The energy of the X-ray | The brightness | The same angle always gives the same change in wavelength.
+? What does this experiment show? | Light carries momentum in packets | Light is only a wave | Electrons have no mass | The photon behaves like a ball hitting another ball.
+- Measure the change at 90°. => About 2.43 pm.
+- At what angle is the change greatest, and how big is it? => At 180°, about 4.85 pm.
+- Why is the effect hard to see with visible light? => A change of a few pm is tiny compared with a wavelength of about 500 000 pm.
+- Why is there also a peak that has not moved? => Some electrons are held so tightly that the whole atom takes the hit, and it is too heavy to take much energy.
+
+# quantum-tunnelling
+? What is tunnelling? | Getting through a barrier without enough energy to go over it | Digging through a wall | Going round a barrier | The wave does not stop at the wall, so there is a small chance of being found beyond it.
+? What makes tunnelling much less likely? | A wider barrier | A narrower barrier | A lighter particle | The chance falls very quickly with width.
+? Can an electron bounce back even if it has enough energy to pass? | Yes, some of the wave reflects | No, never | Only if it is slow | This is another difference from everyday balls and walls.
+- Double the width of the barrier. What happens to the chance of getting through? => It drops sharply, by much more than half.
+- Measure the position several times. Is the electron ever split in two? => No. It is always found whole, on one side or the other.
+- Raise the energy closer to the top of the barrier. What happens? => Tunnelling becomes more likely.
+- Name something that depends on tunnelling. => For example, fusion in the Sun, scanning tunnelling microscopes or alpha decay.
+
+# particle-in-a-box
+? Why can the electron only have certain energies? | Its wave must fit the box | The box is cold | It keeps hitting the walls | Only whole numbers of half-waves fit between the walls.
+? The box is made smaller. What happens to the energies? | They go up | They go down | They stay the same | A shorter wavelength means more momentum and energy.
+? What do you get when you measure the energy of a mixture of states? | One of the allowed energies | Always the average | Any value at all | The average only appears after many measurements.
+- Compare the energy of state 2 with state 1. => It is 4 times larger, because the energy goes as n².
+- How many places inside the box have zero probability in state 3? => Two, not counting the walls.
+- Mix states 1 and 2. What does the electron cloud do? => It sloshes from side to side.
+- Small crystals called quantum dots glow bluer when they are smaller. Why? => A smaller box has wider energy gaps, so its photons have more energy.
+
+# electron-spin
+? How many beams come out when spin-½ atoms pass through one magnet? | Two | One wide smear | Three | Spin only ever gives two answers, up or down.
+? Atoms that are all "up" enter a second magnet turned by 90°. What happens? | Half go each way | All go up | None get through | The first result says nothing about the sideways direction.
+? Two beams are joined again without looking. What happens to the spin? | It is unchanged | It becomes random | It flips | With no measurement, nothing was lost.
+- Set two magnets to the same direction and block the lower beam. What fraction comes out up? => All of it.
+- Turn the second magnet to 60°. What fraction should come out up? => cos²(30°) = 75%.
+- With three magnets at 0°, 90° and 0°, why does "down" come back? => Measuring sideways wipes out what the first magnet found.
+- What would ordinary tiny bar magnets do in this experiment? => They would land in a smear, because they could point in any direction.
+
+# semiconductors
+? What is the empty zone in the middle of a p–n junction? | A region where electrons and holes have cancelled | A gap between two crystals | A vacuum | They meet and cancel, leaving fixed charges behind.
+? Which way does a diode let current flow easily? | One way only | Both ways equally | Neither way | Forward voltage lowers the step. Reverse voltage raises it.
+? What sets the colour of an LED? | The energy gap of the crystal | The voltage of the battery | The colour of the plastic | A bigger gap gives photons with more energy, which are bluer.
+- Slowly raise the voltage across silicon. Roughly where does the current take off? => At about 0.6 to 0.7 V.
+- A crystal has a gap of 1.9 eV. What wavelength does it give out? (λ = 1240/E) => About 650 nm, which is red.
+- Why does a blue LED need a higher voltage than a red one? => Its energy gap is larger, so each electron needs more energy.
+- How is a solar cell like an LED working backwards? => An LED turns current into light. A solar cell turns light into current.
+
+# special-relativity
+? What is the same for everyone, however they move? | The speed of light | The time between two events | The length of a ruler | Time and length change to keep the speed of light the same.
+? Two people move past each other. Do they agree that two distant events happened together? | Not always | Yes, always | Only if they are close together | Being "at the same time" depends on how you move.
+? When can the order of two events be reversed? | Only if light could not travel between them | Always | Never | So a cause always comes before its effect.
+- Set the speed to 0.6c. What is the Lorentz factor? => 1/√(1 − 0.36) = 1.25.
+- What speed gives a Lorentz factor of 2? => About 0.87c.
+- Place two events along a light ray. What is their interval? => Zero, in every frame.
+- Muons made high in the air live only 2 µs on average, yet many reach the ground. Why? => They move so fast that, for us, their time runs slowly.
+
+# be-the-observer
+? Lightning strikes both ends of a moving train at the same time for someone on the platform. What does a passenger in the middle see? | The front flash first | The back flash first | Both together | The passenger is moving towards the light from the front.
+? Who is right about the order of the strikes? | Both, each in their own frame | Only the person on the platform | Only the passenger | There is no single "correct" now.
+? How long is the moving train when measured from the platform? | Shorter than its own length | Longer than its own length | The same | This is length contraction.
+- Sit in the middle at 0.5c. Which flash arrives first? => The front one.
+- Move your seat until both flashes arrive together. Did you go forwards or backwards? => Backwards.
+- Set the speed to zero. What changes? => Everyone agrees that the strikes were at the same time.
+- Why don't we notice this on real trains? => They are far slower than light, so the difference is much too small.
+
+# waves-superposition
+? Two equal waves meet, crest on trough. What happens? | They cancel | They double | They bounce off | Adding equal and opposite heights gives zero.
+? What are beats? | A sound that grows louder and softer | A drum rhythm | Waves that never meet | Two close frequencies drift in and out of step.
+? What makes a standing wave? | Two equal waves travelling in opposite directions | One very slow wave | Two waves of different speeds | They add to a pattern that stays in place.
+- Set the frequencies to 2.0 Hz and 2.5 Hz. How often do the beats come? => 0.5 Hz, or once every 2 seconds.
+- Set two equal waves in step. How high is the combined wave? => Twice as high.
+- Pluck the string in the middle. Which harmonics are missing? => The even ones, because they are still at the middle.
+- How could you use beats to tune a guitar? => Play the string next to the right note and adjust it until the beats slow down and stop.
+
+# fourier-optics
+? A slit is made narrower. What happens to its diffraction pattern? | It gets wider | It gets narrower | It disappears | Squeezing the light in one place spreads it out in another.
+? What pattern does a round hole make? | A bright spot with rings | A straight line | A square | The bright middle is called the Airy disc.
+? What does adding more slits to a grating do? | Makes the bright lines sharper | Makes them blurry | Removes them | More slits must agree, so the light only adds up at exact angles.
+- Rotate the opening by 90°. What happens to the pattern? => It turns by 90° too.
+- Move from blue to red light. What happens to the size of the pattern? => It gets bigger.
+- Move two slits closer together. What happens to the stripes? => They spread further apart.
+- Why can a bigger telescope see finer detail? => A larger opening spreads the light less, so close objects blur together less.
+
+# wave-interference
+? Two waves in step arrive with paths that differ by one whole wavelength. What happens? | They add up | They cancel | They change speed | They are still crest to crest.
+? What path difference gives a quiet spot when both sources are in step? | Half a wavelength | One wavelength | Zero | Crest then meets trough.
+? How can several sources send a beam to one side? | By starting each one slightly later than the last | By turning them off | By using bigger waves | The waves then line up in a tilted direction.
+- Put the probe on a quiet spot. What path difference do you read, in wavelengths? => Close to 0.5, 1.5 or 2.5.
+- Move the sources further apart. What happens to the pattern? => There are more lines, and they are closer together.
+- Use a longer wavelength. What changes? => The lines spread further apart.
+- Name something that uses beam steering. => For example, 5G masts, radar or medical ultrasound.
+
+# standing-waves-and-sound
+? What does shortening a string do to its lowest note? | Makes it higher | Makes it lower | Nothing | A shorter string fits a shorter wave.
+? Which notes can a pipe closed at one end play? | Odd multiples of its lowest note | All multiples | Only one note | The closed end must be a still point and the open end a moving one.
+? What is a node? | A point that stays still | A point that moves most | The end of a pipe | Between the nodes the string moves up and down.
+- How many still points are there between the ends when a string has three loops? => Two.
+- How does the frequency of resonance 2 compare with resonance 1 on a string? => It is twice as high.
+- A closed pipe is 0.5 m long. Find its lowest note. (speed of sound 343 m/s) => v/4L = 343 / 2 = about 172 Hz.
+- What must you do to the tension to make a string sound an octave higher? => Make it four times bigger, because the frequency goes as its square root.
+
+# lenses-and-images
+? Where must an object be for a converging lens to work as a magnifying glass? | Closer than the focal length | Exactly at twice the focal length | Very far away | The image is then upright and larger.
+? What kind of image falls on a screen? | A real one | A virtual one | Both kinds | Real rays meet there.
+? What does a diverging lens do to parallel rays? | Spreads them out | Brings them to a point | Stops them | They seem to come from a point behind the lens.
+- With f = 15 cm and the object at 30 cm, where is the image, and how big is it? => 30 cm from the lens, upside down and the same size.
+- With f = 15 cm and the object at 40 cm, work out the image distance. => 1/v = 1/15 − 1/40, so v = 24 cm.
+- Move the object closer to the focal point. What happens to the image? => It moves further away and gets bigger.
+- Which type of lens corrects short sight? => A diverging lens.
+
+# refraction-and-prisms
+? Which way does light bend when it goes from air into glass at an angle? | Towards the normal | Away from the normal | It does not bend | It slows down in glass.
+? When does total internal reflection happen? | When light inside glass hits the edge at a large angle | When light enters glass | Only with red light | Beyond the critical angle no light gets out.
+? Why does a prism split white light? | Each colour bends by a different amount | It adds colour | It absorbs white light | Violet slows down more than red, so it bends more.
+- Shine light into glass at 30°. Work out the angle inside. (n = 1.52) => sin θ = 0.5 / 1.52, so θ = about 19°.
+- What is the critical angle for that glass? => sin⁻¹(1/1.52) = about 41°.
+- Which material here has the smallest critical angle? => Diamond, which is partly why it sparkles.
+- What happens to light inside a raindrop to make a rainbow? => It bends going in, reflects off the back and bends again coming out, with each colour leaving at a slightly different angle.
+
+# polarisation
+? Two filters are crossed at 90°. How much light gets through? | None | Half | A quarter | The first lines the light up, and the second blocks that direction.
+? A third filter at 45° is put between crossed filters. What happens? | Some light gets through | It gets even darker | Nothing changes | The middle filter turns the light, so the last one no longer blocks it all.
+? How much unpolarised light gets through one perfect filter? | Half | All | None | On average, half of it lines up with the filter.
+- Set two filters 60° apart. What share of the lamp's light reaches the screen? => ½ × cos² 60° = 12.5%.
+- With one filter between crossed ends, which angle lets the most light through? => 45°, which gives 12.5% of the lamp's light.
+- Add sugar water. How can you measure how much sugar there is? => Turn the last filter until it is darkest. The extra angle grows with the amount of sugar.
+- Why do polarised sunglasses cut glare from water? => Reflected light is mostly polarised one way, and the lenses block that direction.
+
+# doppler-effect
+? What do you hear as an ambulance comes towards you? | A higher pitch | A lower pitch | A louder but unchanged pitch | The waves are squashed together in front of it.
+? What happens when a plane flies faster than sound? | It makes a shock wave | It makes no sound | Its sound goes ahead of it | You hear a boom after it has passed.
+? Does the siren itself change its note? | No, only what you hear changes | Yes, as it speeds up | Yes, when it passes you | The driver hears the same note all the time.
+- Listen to a fly-past. When does the pitch change fastest? => As the source passes closest to you.
+- A 440 Hz source comes straight at you at one tenth of the speed of sound. What do you hear? => 440 / 0.9 = about 489 Hz.
+- What does the cone behind a supersonic plane show? => The edge of all its sound waves piled together. This is the shock wave.
+- How do astronomers use this idea? => Light from objects moving away is stretched towards red, which shows how fast they are moving.
+
+# ideal-gas
+? What causes the pressure of a gas? | Particles hitting the walls | Particles pushing each other apart | The weight of the particles | Each bounce gives the wall a tiny push.
+? You halve the volume at the same temperature. What happens to the pressure? | It doubles | It halves | It stays the same | The particles hit the walls twice as often.
+? What does temperature measure in a gas? | The average movement energy of the particles | The number of particles | The size of the particles | Hotter particles move faster on average.
+- Halve the volume slowly at a constant temperature. Record the pressure before and after. => It roughly doubles.
+- Use insulated walls and push the piston in quickly. What happens to the temperature? => It goes up, because you do work on the gas.
+- Do all the particles move at the same speed? => No. There is a wide spread around the average.
+- Why does a tyre's pressure rise on a long drive? => The air warms up, so its particles hit the walls harder and more often.
+
+# heat-conduction
+? Which way does heat flow? | From hot to cold | From cold to hot | From heavy to light | It keeps flowing until everything is at the same temperature.
+? Why does metal feel colder than wood in the same room? | It carries heat away from your hand faster | It is at a lower temperature | It contains more cold | Both are at room temperature.
+? Heat has to spread twice as far. About how much longer does it take? | Four times | Twice | The same time | The time goes as the distance squared.
+- Heat the same spot on copper and on glass. Which spreads the heat faster? => Copper, by a very large amount.
+- Keep one side hot and the other cold. What does the temperature graph look like in the end? => A straight line from hot to cold.
+- Block the heat with wood. What happens to the thermometer behind it? => It warms up much more slowly.
+- Why do saucepans have metal bases and plastic or wooden handles? => Metal carries heat to the food. The handle carries very little heat to your hand.
+
+# states-of-matter
+? What happens to the temperature while a solid melts? | It hardly changes | It rises quickly | It falls | The energy goes into breaking bonds instead.
+? How are the molecules arranged in a gas? | Far apart and moving freely | In neat rows | Touching but sliding past each other | They only affect each other when they come close.
+? What is evaporation? | Fast molecules escaping from a liquid | A liquid freezing | A gas turning into a liquid | It can happen below the boiling point and cools the liquid left behind.
+- Heat the solid slowly. Describe what happens to the neat rows. => They shake more and more, then break up as it melts.
+- Look at the graph of temperature against energy. Where does it flatten, and why? => Where it melts or boils, because the energy is breaking bonds.
+- Push the lid down on a gas. What happens to the molecules? => They are squeezed together and touch more often.
+- Which has more energy, steam at 100 °C or water at 100 °C? Why? => Steam, because energy was needed to pull its molecules apart. That is why steam burns are so bad.
+
+# entropy-and-diffusion
+? What pushes two gases to mix? | Nothing, mixed arrangements are just far more common | A force between them | Gravity | Random movement is enough.
+? Could mixed gases separate by themselves? | Yes, but it is fantastically unlikely | No, a force stops them | Yes, it happens every few minutes | With only a few molecules you can even watch it happen.
+? What does entropy measure here? | How many arrangements look the same | The speed of the gas | The size of the box | More arrangements means higher entropy.
+- Use 2 molecules of each gas. How often do they separate by chance? => Quite often. The chance at any moment is 1 in 16.
+- Use 10 of each. What is the chance of finding them fully separated? => 1 in 2²⁰, or about 1 in a million.
+- Reverse every molecule with collisions switched off. What happens? => The gases separate again, because every molecule retraces its path.
+- Why does the smell of cooking spread through a house but never gather back in the kitchen? => There are vastly more spread-out arrangements than gathered ones.
+
+# brownian-motion
+? What makes a tiny grain jitter in water? | Uneven hits from water molecules | It is alive | Currents in the water | The hits from each side never quite balance.
+? Which grain moves about more? | A smaller one | A bigger one | Size makes no difference | Bigger grains are dragged back more by the water.
+? A grain wanders for four times as long. How far does it usually get? | Twice as far | Four times as far | The same distance | The distance grows as the square root of the time.
+- Track 25 grains for a minute. What value do you get for Boltzmann's constant? => Close to 1.38 × 10⁻²³ J/K, usually within about 10%.
+- Raise the temperature. Give two reasons why the grains move more. => The molecules hit harder, and warm water is runnier.
+- Change water to oil. What happens? => The grains move much less, because oil is thicker.
+- Why was this good evidence for atoms? => The movement can be explained, and even measured, as the effect of molecules too small to see.
+
+# magnet-and-the-ising-model
+? What happens to a magnet above its critical temperature? | It loses its magnetism | It gets stronger | It melts | Heat shakes the tiny magnets out of line.
+? What makes neighbours line up at low temperature? | It lowers their energy | Gravity | They are glued together | Each tiny magnet prefers to match those next to it.
+? What does the grid look like at the critical temperature? | Patches of every size | All one colour | Fine random dots | It is on the edge between order and disorder.
+- Heat the magnet slowly. At what temperature on the scale does the magnetism vanish? => At about 1, the critical temperature.
+- Cool it from hot without a nearby magnet. Does it always point the same way? => No. It can end up or down, or stay split into patches.
+- Below the critical temperature, use the nearby magnet to flip it. Does it flip as soon as you change direction? => No. It holds on until the field is strong enough. This is called hysteresis.
+- Iron loses its magnetism at about 1043 K. What is that in °C? => About 770 °C.
+
+# heat-engine
+? What does every heat engine need? | A hot place and a cold place | Only a hot place | A perfect vacuum | Some heat must always be thrown away to the cold side.
+? What is the highest possible efficiency between two temperatures? | The Carnot limit | 100% | 50% | No engine can beat it, however well it is made.
+? What does the area inside the loop on a pressure and volume graph show? | The work done in each cycle | The temperature | The mass of the gas | A bigger loop means more work.
+- Work out the Carnot efficiency between 600 K and 300 K. => 1 − 300/600 = 50%.
+- Which works better: raising the hot side by 100 K or lowering the cold side by 100 K? Try it. => Lowering the cold side helps more.
+- Work out the efficiency of a petrol engine with a volume ratio of 8. (1 − 8^(−0.4)) => About 56%.
+- What happens if you run the loop the other way round? => It becomes a refrigerator. It uses work to move heat from cold to hot.
+
+# blackbody-radiation
+? Which star is hotter? | A blue one | A red one | They are the same | Hotter objects peak at shorter wavelengths.
+? A star becomes twice as hot but stays the same size. How much more light does it give out? | 16 times | Twice | 4 times | The power goes as the fourth power of temperature.
+? Why can't we see people glow in the dark? | We glow in infrared | We do not glow at all | We are too small | At body temperature the peak is far outside what our eyes can see.
+- Find the peak wavelength for the Sun (5772 K). => About 502 nm.
+- Work out the peak for a red dwarf at 3000 K. (2.898×10⁻³ / T) => About 966 nm, in the infrared.
+- Why does the Sun look white from space, not green? => It gives out plenty of every visible colour, and together they look white.
+- What is the peak wavelength of the afterglow of the Big Bang, at 2.7 K? => About 1 mm, in the microwaves.
+
+# expanding-universe
+? What does redshift tell us about distant galaxies? | Space has stretched while their light travelled | They are made of red stars | They are cold | The light's wavelength grows along with the universe.
+? What does dark energy do? | Speeds up the expansion | Slows it down | Pulls galaxies together | Matter slows the expansion, and dark energy does the opposite.
+? Light has a redshift of 1. How big was the universe when it set out? | Half its present size | One tenth of its size | The same size | The size was 1/(1 + z).
+- Build a universe with a lot of matter and no dark energy. What happens in the end? => It stops growing and collapses, if there is more matter than the critical amount.
+- What age do you get with today's best values? => About 13.8 billion years.
+- Raise H₀ and keep everything else the same. Does the universe get older or younger? => Younger, because it reached its present size faster.
+- When did our universe start to speed up: soon after the Big Bang, or in the last several billion years? => In the last several billion years, about 6 billion years ago.
+
+# cmb-power-spectrum
+? What is the cosmic microwave background? | Light from when the universe first became clear | Light from the first stars | Radio signals from galaxies | It set out about 380 000 years after the Big Bang.
+? What does the position of the first peak mostly tell us? | The shape of space | The number of stars | The age of the Milky Way | Curved space changes how big the spots look.
+? What made the peaks? | Sound waves in the early universe | Exploding stars | Black holes | Hot gas and light rang like a bell.
+- Find the first peak in the best-fit universe. What size of spot does it match? (180/ℓ) => ℓ is about 220, so about 0.8°.
+- Curve space like a ball. Which way does the first peak move? => Towards smaller ℓ, so the spots look bigger.
+- Raise the ordinary matter. What happens to the second peak compared with the first? => It gets smaller in comparison.
+- Roughly what is the universe made of, according to Planck? => About 5% ordinary matter, 26% dark matter and 69% dark energy.
+
+# baryon-acoustic-oscillations
+? What froze to leave a ruler in the sky? | Sound waves in the early universe | Light waves from stars | Ripples from black holes | They stopped when light broke free from matter.
+? What does the ruler do to galaxies today? | Makes one distance between them slightly more common | Puts them in perfect circles | Pushes them apart | The effect is small, so many galaxies are needed to see it.
+? Why is a ruler of known length useful? | How big it looks tells us how far away it is | It holds galaxies together | It measures temperature | Comparing it at different redshifts shows how space has grown.
+- Watch the wave until it freezes. How far has it travelled? => About 150 Mpc, or nearly 500 million light years, measured at today's scale.
+- Find the bump in the galaxy map. How close was your ruler to the true value? => Answers vary. Within a few Mpc is good.
+- Fit the DESI data. What value of Ω_m works best? => About 0.30.
+- Why can't you see the rings in the map by eye? => Many rings overlap, so only careful counting of pairs brings them out.
+
+# dark-energy-and-quintessence
+? What is w for a cosmological constant? | −1 | 0 | +1 | Its density never changes as space grows.
+? What is quintessence? | A field that changes slowly with time | A new kind of star | Another name for dark matter | It behaves like a ball rolling slowly down a hill.
+? What does the field need to do to speed up the expansion? | Roll slowly | Roll fast | Stop existing | Then its stored energy outweighs its motion energy.
+- Set the steepness to zero. What value does w take? => Exactly −1, like a cosmological constant.
+- Make the landscape steeper. What happens to w today? => It moves above −1.
+- Can your universe stop speeding up in the future? How? => Yes. On a steep enough landscape, the field rolls faster and loses its push.
+- What do w₀ and w_a describe? => w₀ is the value of w today, and w_a shows how much it has changed over time.
+
+# growth-of-structure
+? What pulled matter into galaxies and clusters? | Gravity | Magnetism | Dark energy | Slightly dense places pulled in more matter and grew.
+? Why couldn't most dark matter be hot and fast? | It would wipe out small structures | It would be too bright | It would be too heavy | Fast particles escape from small clumps before they grow.
+? What does dark energy do to the growth of structure? | Slows it down | Speeds it up | Nothing | Faster expansion makes it harder for matter to gather.
+- Run our universe to today. Describe the pattern you see. => A web of threads and knots around large empty spaces.
+- Switch to hot dark matter. What is missing? => The small clumps.
+- Set the matter very low. What happens to the growth? => It nearly stops, because there is too little gravity.
+- Where do galaxies form in this web? => In the knots and along the threads, where matter is densest.
+
+# galaxy-rotation-curves
+? What was strange about the edges of spiral galaxies? | The stars and gas move much faster than expected | They do not move at all | They move backwards | The visible matter cannot hold them at that speed.
+? What is the most common explanation? | A large halo of dark matter | The stars are heavier than they look | The data is wrong | A less common idea is that gravity works differently at very low accelerations.
+? If only visible matter counted, how should the speed change far from the centre? | It should fall | It should rise | It should stay the same | Planets in the Solar System do this: the outer ones move more slowly.
+- Set the dark matter to zero. How well can you fit the outer points? => Not well. The curve falls below them.
+- Add dark matter until it fits. About how much is there within 50 kpc? => Answers vary, but usually a few times the mass of the stars and gas.
+- The speed is flat at 150 km/s. How does the mass inside a radius change as you go out? => It grows in step with the radius, because M = v²r/G.
+- Try changed gravity instead. Can it also fit this galaxy? => Yes. One galaxy alone cannot settle the question, so scientists also use clusters, lensing and the CMB.
+
+# gravitational-lensing
+? What bends the light? | Mass curving space | Gas in the galaxy | Glass lenses in space | Einstein's theory says that mass bends the path of light.
+? When do you see a perfect ring? | When source, lens and you line up exactly | When the lens is very small | When the source is closest | The light bends round every side equally.
+? What can lensing tell us? | The mass of the lens, including dark matter | The colour of the source | The age of the lens | More mass bends light more.
+- Move the source slightly off centre. What happens to the ring? => It breaks into two arcs or images.
+- Make the lens four times heavier. What happens to the size of the ring? => It doubles, because it goes as the square root of the mass.
+- Put the source closer than the lens. What happens? => There is no lensing, because the light never passes the lens.
+- Why is lensing useful for seeing very distant galaxies? => It makes them look bigger and brighter.
+
+# gravitational-waves
+? What makes strong gravitational waves? | Two heavy objects spiralling together | A star that sits still | Any bright light | Black holes and neutron stars are best, because they are so dense.
+? What happens to the wave as the two objects get closer? | It gets faster and stronger | It gets slower | It stays the same | This rising signal is called a chirp.
+? How do detectors such as LIGO work? | They measure tiny changes in the length of long arms | They listen with microphones | They photograph black holes | Laser light compares two arms at right angles.
+- Compare two black holes with two neutron stars. Which stays in LIGO's range for longer? => The neutron stars, because lighter pairs spiral in more slowly.
+- A strain of 10⁻²¹ acts on a 4 km arm. How much does its length change? => 4 × 10⁻¹⁸ m, far smaller than a proton.
+- Double the distance. What happens to the strain? => It halves.
+- Match the mystery signal. What is its chirp mass? => Answers vary with each signal.
+
+# black-hole-light-bending
+? What is the event horizon? | The boundary that nothing can escape from | The surface of a solid ball | The edge of the glowing disc | Not even light can get out from inside it.
+? Why does the disc seem to stand up behind the black hole? | Light from its far side is bent over the top | The disc is really bent | It is a reflection | We see parts that should be hidden.
+? Why is one side of the disc brighter? | It is moving towards us | It is hotter | It is closer | Fast gas moving towards us looks brighter and bluer.
+- Aim a ray closer and closer. What happens just before it is captured? => It bends more and more, and can go right round the black hole.
+- How does the closest safe aim compare with the size of the horizon? => It is about 2.6 times the radius of the horizon.
+- The horizon of a black hole is about 3 km for each Sun of mass. How big is it for 10 Suns? => About 30 km in radius.
+- Tilt the disc from face-on to edge-on. Describe what changes. => It changes from a ring into a thin band, with the far side arching over the top.
+
+# physics-data-dashboard
+? What does a line of best fit show? | The overall trend in the data | Every point exactly | The largest value | Real data scatters around the trend.
+? What does a good fit look like when you plot what is left over? | Points scattered at random around zero | A clear curve | A steep line | A pattern in the leftovers means the model is missing something.
+? What does a Fourier transform find in a signal? | The frequencies in it | Its average | Its mistakes | It splits the signal into simple waves.
+- Plot a set of data and fit a straight line. What do its gradient and intercept mean for your data? => Answers depend on the data. The gradient is how fast y changes with x, and the intercept is y when x is zero.
+- Add one point that is clearly wrong. What happens to the line? => It is pulled towards the wrong point.
+- Why should you repeat a measurement several times? => To see how much it varies, and to get a more reliable average.
+- Does a strong link between two quantities prove that one causes the other? => No. Something else may cause both, or it may be chance.

@@ -43,7 +43,7 @@ function main() {
   }
 
   addPlayButton();
-  button("⟲ Reset", reset);
+  button("Reset", reset);
   button("Small swing", () => { first = [0.15, 0.2]; reset(); play(true); });
   button("Big swing", () => { first = [2.0, 2.4]; reset(); play(true); });
 

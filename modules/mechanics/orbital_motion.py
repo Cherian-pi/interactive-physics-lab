@@ -932,25 +932,32 @@ This simulation runs in **real time from** $t=0$.
             v0x, v0y, v0z = 0.0, v_circ, 0.0
         elif preset == "Elliptical orbit":
             r0x, r0y, r0z = r0_mag, 0.0, 0.0
-            v0x, v0y, v0z = 0.0, 0.72 * v_circ, 0.0
+            v0x, v0y, v0z = 0.0, 1.2 * v_circ, 0.0
         elif preset == "Escape trajectory":
             r0x, r0y, r0z = r0_mag, 0.0, 0.0
             v0x, v0y, v0z = 0.0, 1.05 * v_esc, 0.0
         elif preset == "Polar / 3D tilt":
             r0x, r0y, r0z = r0_mag, 0.0, 0.0
-            v0x, v0y, v0z = 0.0, 0.75 * v_circ, 0.55 * v_circ
+            v0x, v0y, v0z = 0.0, 0.9 * v_circ, 0.55 * v_circ
+
+        choice = (preset, body_name, M, R_body)
+        changed = choice != st.session_state.get("orbital_choice")
+        if "orbital_x0" not in st.session_state or (changed and preset != "Custom"):
+            for name, start in zip(["x0", "y0", "z0", "vx0", "vy0", "vz0"], [r0x, r0y, r0z, v0x, v0y, v0z]):
+                st.session_state[f"orbital_{name}"] = float(start)
+        st.session_state["orbital_choice"] = choice
 
         st.sidebar.markdown("---")
         st.sidebar.header("Initial position")
-        x0 = st.sidebar.number_input("x₀ (m)", value=float(r0x), format="%.3e", key="orbital_x0")
-        y0 = st.sidebar.number_input("y₀ (m)", value=float(r0y), format="%.3e", key="orbital_y0")
-        z0 = st.sidebar.number_input("z₀ (m)", value=float(r0z), format="%.3e", key="orbital_z0")
+        x0 = st.sidebar.number_input("x₀ (m)", format="%.3e", key="orbital_x0")
+        y0 = st.sidebar.number_input("y₀ (m)", format="%.3e", key="orbital_y0")
+        z0 = st.sidebar.number_input("z₀ (m)", format="%.3e", key="orbital_z0")
 
         st.sidebar.markdown("---")
         st.sidebar.header("Initial velocity")
-        vx0 = st.sidebar.number_input("vₓ(0) (m/s)", value=float(v0x), format="%.3e", key="orbital_vx0")
-        vy0 = st.sidebar.number_input("vᵧ(0) (m/s)", value=float(v0y), format="%.3e", key="orbital_vy0")
-        vz0 = st.sidebar.number_input("$v_z(0)$ (m/s)", value=float(v0z), format="%.3e", key="orbital_vz0")
+        vx0 = st.sidebar.number_input("vₓ(0) (m/s)", format="%.3e", key="orbital_vx0")
+        vy0 = st.sidebar.number_input("vᵧ(0) (m/s)", format="%.3e", key="orbital_vy0")
+        vz0 = st.sidebar.number_input("$v_z(0)$ (m/s)", format="%.3e", key="orbital_vz0")
 
         state0 = np.array([x0, y0, z0, vx0, vy0, vz0], dtype=float)
 
@@ -965,11 +972,14 @@ This simulation runs in **real time from** $t=0$.
         else:
             default_altitude = 50000.0
 
+        if "orbital_escape_altitude" not in st.session_state or st.session_state.get("orbital_escape_body") != body_name:
+            st.session_state["orbital_escape_altitude"] = default_altitude
+        st.session_state["orbital_escape_body"] = body_name
+
         altitude = st.sidebar.number_input(
             "Launch altitude above surface (m)",
             min_value=0.0,
             max_value=float(100 * R_body),
-            value=float(default_altitude),
             format="%.3e",
             key="orbital_escape_altitude",
         )
@@ -1039,12 +1049,15 @@ This simulation runs in **real time from** $t=0$.
     if mode == "Escape Velocity Explorer":
         tmax_days_default *= 1.5
 
+    if "orbital_tmax_days" not in st.session_state or st.session_state.get("orbital_tmax_choice") != (mode, body_name):
+        st.session_state["orbital_tmax_days"] = tmax_days_default
+    st.session_state["orbital_tmax_choice"] = (mode, body_name)
+
     t_max = st.sidebar.slider(
         "Simulation time window",
-        min_value=1.0,
+        min_value=0.1,
         max_value=1000.0,
-        value=float(tmax_days_default),
-        step=1.0,
+        step=0.1,
         key="orbital_tmax_days",
     ) * 86400.0
 
@@ -1080,7 +1093,7 @@ This simulation runs in **real time from** $t=0$.
     c1, c2, c3 = st.columns([1, 1, 1])
 
     with c1:
-        if st.button("▶ Play", key="orbital_play_btn", width="stretch"):
+        if st.button("Play", key="orbital_play_btn", width="stretch"):
             if st.session_state.orbital_sim_time >= t_max:
                 reset_simulation(state0)
             st.session_state.orbital_playing = True
@@ -1088,12 +1101,12 @@ This simulation runs in **real time from** $t=0$.
             st.rerun()
 
     with c2:
-        if st.button("⏸ Pause", key="orbital_pause_btn", width="stretch"):
+        if st.button("Pause", key="orbital_pause_btn", width="stretch"):
             st.session_state.orbital_playing = False
             st.rerun()
 
     with c3:
-        if st.button("⟲ Reset", key="orbital_reset_btn", width="stretch"):
+        if st.button("Reset", key="orbital_reset_btn", width="stretch"):
             if clear_trail:
                 reset_simulation(state0)
             else:

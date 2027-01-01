@@ -68,7 +68,7 @@ function main() {
   }
 
   addPlayButton();
-  button("⟲ Reset", reset);
+  button("Reset", reset);
   button("Heat +100 K", () => { const v = Math.min(900, T() + 100); temp.set(v); rescale(v); });
   button("Cool −100 K", () => { const v = Math.max(100, T() - 100); temp.set(v); rescale(v); });
   reset();

@@ -317,14 +317,14 @@ def realtime_circuit_section():
 
         b1, b2, b3 = st.columns(3)
         with b1:
-            if st.button("▶ Play", key="rlc_play", use_container_width=True):
+            if st.button("Play", key="rlc_play", use_container_width=True):
                 st.session_state.rlc_rt_playing = True
                 st.session_state.rlc_rt_last_update = time.time()
         with b2:
-            if st.button("⏸ Pause", key="rlc_pause", use_container_width=True):
+            if st.button("Pause", key="rlc_pause", use_container_width=True):
                 st.session_state.rlc_rt_playing = False
         with b3:
-            if st.button("↺ Reset", key="rlc_reset", use_container_width=True):
+            if st.button("Reset", key="rlc_reset", use_container_width=True):
                 st.session_state.rlc_rt_playing = False
                 st.session_state.rlc_rt_sim_time = 0.0
                 st.session_state.rlc_rt_last_update = time.time()

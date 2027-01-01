@@ -32,7 +32,7 @@ function main() {
   changed();
   const S = () => 820 / view, X = x => 50 + x * S(), Y = y => 470 - y * S();
 
-  button("🚀 Launch", () => { changed(); t = 0; play(true); });
+  button("Launch", () => { changed(); t = 0; play(true); });
   addPlayButton();
   button("Clear old paths", () => { old = []; });
   button("Move target", () => { target = view * (0.25 + 0.65 * Math.random()); });

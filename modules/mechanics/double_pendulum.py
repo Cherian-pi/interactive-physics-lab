@@ -6,7 +6,7 @@ from utils.canvas import show_canvas
 
 
 def run():
-    st.title("🌀 Double Pendulum and Chaos")
+    st.title("Double Pendulum and Chaos")
     st.markdown("Two pendulums start almost identically. Drag a bob, let go, and see how long they agree.")
 
     show_canvas(Path(__file__).with_name("double_pendulum.js"))

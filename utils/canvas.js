@@ -52,7 +52,11 @@ function select(label, options, onChange) {
   input.setAttribute("aria-label", label);
   options.forEach(o => input.add(new Option(o, o)));
   box.append(input);
-  const self = { value: options[0], set(v) { self.value = input.value = v; } };
+  const self = {
+    value: options[0],
+    set(v) { self.value = input.value = v; },
+    show(visible) { box.style.display = visible ? "" : "none"; }
+  };
   input.addEventListener("change", () => { self.value = input.value; if (onChange) onChange(self.value); });
   return self;
 }
@@ -99,15 +103,22 @@ function challenge(text, test) {
   row.className = "challenge";
   row.append(document.createElement("i"), text);
   area.append(row);
-  challenges.push({ row, test, done: false });
+  const c = { row, text, test, done: false };
+  challenges.push(c);
+  if ((loadProgress()[SIM]?.challenges || []).includes(text)) markDone(c);
+}
+
+function markDone(c) {
+  c.done = true;
+  c.row.classList.add("done");
+  c.row.firstChild.textContent = "✓";
 }
 
 function checkChallenges() {
   for (const c of challenges) {
     if (!c.done && c.test()) {
-      c.done = true;
-      c.row.classList.add("done");
-      c.row.firstChild.textContent = "✓";
+      markDone(c);
+      saveProgress(SIM, { challenges: challenges.filter(q => q.done).map(q => q.text), total: challenges.length });
     }
   }
 }
@@ -248,10 +259,10 @@ function clear() {
 let playing = true, playButton = null;
 function play(on) {
   playing = on;
-  if (playButton) playButton.textContent = on ? "⏸ Pause" : "▶ Play";
+  if (playButton) playButton.textContent = on ? "Pause" : "Play";
 }
 function addPlayButton() {
-  playButton = button("⏸ Pause", () => play(!playing));
+  playButton = button("Pause", () => play(!playing));
 }
 
 function start(frame) {
@@ -267,6 +278,7 @@ function start(frame) {
       try {
         window.frameElement.style.height = need + "px";
         window.frameElement.parentElement.style.height = "auto";
+        window.frameElement.parentElement.style.flex = "0 0 auto";
       } catch (err) { console.log("frame height could not be set"); }
     }
     requestAnimationFrame(loop);

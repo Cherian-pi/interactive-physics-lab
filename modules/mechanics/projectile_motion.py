@@ -381,7 +381,7 @@ def make_live_figure(
             "showactive": False,
             "buttons": [
                 {
-                    "label": "▶ Play",
+                    "label": "Play",
                     "method": "animate",
                     "args": [
                         None,
@@ -393,7 +393,7 @@ def make_live_figure(
                     ],
                 },
                 {
-                    "label": "⏸ Pause",
+                    "label": "Pause",
                     "method": "animate",
                     "args": [
                         [None],
@@ -405,7 +405,7 @@ def make_live_figure(
                     ],
                 },
                 {
-                    "label": "↺ Restart",
+                    "label": "Restart",
                     "method": "animate",
                     "args": [
                         [fig.frames[0].name] if fig.frames else [None],

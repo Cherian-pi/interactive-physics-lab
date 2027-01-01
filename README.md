@@ -1,114 +1,48 @@
 # Interactive Physics Lab
 
-A modular, interactive simulation platform built with Streamlit for exploring core concepts across multiple domains of physics.  
-Designed to bridge **analytical theory, numerical modelling, and physical intuition** through real-time visualisation.
+Physics makes more sense when you can play with it. This is a collection of 63 simulations you can drag, tilt, heat up and crash together, and see what happens.
 
----
+**Try it here: [interactivephysicslab.com](https://interactivephysicslab.com)**
 
-## Overview
+![The home page](assets/screenshots/home.jpg)
 
-The Interactive Physics Lab is structured as a **multi-domain computational environment**, enabling users to experiment with physical systems through parameter-driven simulations.
+## What's inside
 
-Rather than isolated demos, the project is organised as a **scalable framework** where each module represents a distinct area of physics, unified under a consistent interface and simulation logic.
+- **Mechanics**: projectiles, orbits, collisions, gyroscopes and more
+- **Electrodynamics**: circuits, magnets, capacitors and light waves
+- **Nuclear and atomic physics**: decay, fission, fusion and electron clouds
+- **Modern physics**: double slit, electron spin, semiconductors and relativity
+- **Waves and optics**: sound, lenses, prisms and polarisation
+- **Thermodynamics**: gases, heat engines, entropy and magnets
+- **Astrophysics and cosmology**: black holes, gravitational waves, dark matter and the CMB
 
----
-## Simulation Preview
+Almost every simulation has a few challenges to try, a short quiz, and a one-page worksheet to print for class. Your progress is saved in your browser, so there's no account to make.
 
-![Projectile Simulation](assets/screenshots/projectile.png)
-
-*Real-time projectile motion simulation showing simultaneous trajectories under varying initial conditions, with time evolution control and dynamic visualisation.*
-
-
-## Physics Domains
-
-### Mechanics
-- Projectile Motion Explorer  
-- Oscillatory Systems (in development)
-
-### Electrodynamics
-- Electric Field & Equipotential Visualizer  
-- Lorentz Force Simulation (planned)
-
-### Nuclear Physics
-- Radioactive Decay & Nuclear Transformation (in development)
-
-### Atomic Physics
-- Energy Level Transitions & Photon Emission (in development)
-
-### Modern Physics
-- Quantum Interference & Double-Slit Simulation (planned)
-
-### Fluid & Multiphysics
-- Particle Transport in Fluid Flow (experimental module)
-
----
-
-## Core Features
-
-- **Real-time simulation engine** with play/pause control  
-- **Interactive parameter space exploration** via sliders and controls  
-- **Dynamic visualisation**:
-  - Trajectories  
-  - Field maps (heatmaps, field lines)  
-  - Time evolution of systems  
-- **Quantitative outputs**:
-  - Derived physical quantities (e.g. range, energy, field strength)  
-  - Probe-based local measurements  
-- **Modular architecture** for extending simulations across domains  
-
----
-
-## Educational & Research Context
-
-This project is developed with two complementary goals:
-
-### Teaching & Conceptual Understanding
-- Provides an interactive environment for students to build intuition beyond static equations  
-- Links mathematical expressions directly to visual outcomes  
-- Encourages exploratory learning through parameter manipulation  
-
-### Computational & Research Development
-- Acts as a testbed for numerical modelling of physical systems  
-- Supports extension into more advanced simulations (e.g. coupled systems, quantum models)  
-- Reflects a broader interest in **computational physics, simulation design, and scientific visualisation**  
-
-
-## Run Locally
+## Run it on your computer
 
 ```bash
+git clone https://github.com/Cherian-pi/interactive-physics-lab.git
+cd interactive-physics-lab
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 python -m streamlit run app.py
-
-```
-## Project Structure
-```
-interactive-physics-lab/
-├── app.py                # main Streamlit app
-├── requirements.txt      # Python dependencies
-├── README.md             # project documentation
-├── modules/              # physics simulation modules
-      ├── mechanics/ 
-      ├── electrodynamics/ 
-      ├── nuclear/
-      ├── atomic_physics/
-      ├── modern_physics/
-
-├── utils/                # helper functions
-├── docs/                 # documentation and images
-└── assets/               # visual assets
 ```
 
-## Live App
-[Open the app](https://interactive-physics-lab-be6d52c2tihyhu84xdgwwn.streamlit.app/)
-```
+## Changing the questions
 
+The quizzes and worksheets all come from `content/questions.txt`. After you edit it, run `python utils/make_worksheets.py` to make the worksheets again (you'll need `pip install "reportlab<5"`).
 
+## Where the data comes from
 
-```
-## Author
-  Cherian P Ittyipe
-  Physics & Astrophysics Graduate
-  Focus: Cosmology • Computational Physics • Scientific Simulation
-  GitHub: https://github.com/Cherian-pi
+- **CMB Power Spectrum**: Planck 2018, with model curves made using CAMB
+- **Baryon Acoustic Oscillations**: DESI DR2
+- **Galaxy Rotation Curves**: NGC 3198, from Karukes, Salucci and Gentile (2015)
+
+Each simulation lists its equations, and the newer ones also say what has been simplified.
+
+## About me
+
+I'm Cherian P Ittyipe, a physics and astrophysics graduate. I mostly work on cosmology, and I built this because I like seeing how things work.
+
+Found a mistake or have an idea? [Email me](mailto:cherianpittyipe@outlook.com) or find me on [GitHub](https://github.com/Cherian-pi) and [LinkedIn](https://www.linkedin.com/in/cherianpittyipe/).

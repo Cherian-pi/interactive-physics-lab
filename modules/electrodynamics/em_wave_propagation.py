@@ -86,14 +86,14 @@ def update_time(animation_speed: float):
 def play_pause_reset_controls():
     c1, c2, c3 = st.columns(3)
     with c1:
-        if st.button("▶ Play", width="stretch", key="em3d_play"):
+        if st.button("Play", width="stretch", key="em3d_play"):
             st.session_state.em3d_playing = True
             st.session_state.em3d_last_update = time.time()
     with c2:
-        if st.button("⏸ Pause", width="stretch", key="em3d_pause"):
+        if st.button("Pause", width="stretch", key="em3d_pause"):
             st.session_state.em3d_playing = False
     with c3:
-        if st.button("↺ Reset", width="stretch", key="em3d_reset"):
+        if st.button("Reset", width="stretch", key="em3d_reset"):
             st.session_state.em3d_playing = False
             st.session_state.em3d_time = 0.0
             st.session_state.em3d_last_update = time.time()

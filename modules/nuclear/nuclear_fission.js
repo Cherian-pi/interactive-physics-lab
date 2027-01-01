@@ -34,7 +34,7 @@ function main() {
   const fire = (x, y, n) => { for (let k = 0; k < n; k++) { const a = 2 * Math.PI * Math.random(); neutrons.push({ x, y, vx: Math.cos(a), vy: Math.sin(a), thermal: false }); } };
   button("Fire 10 neutrons", () => fire(CORE.w / 2, CORE.h / 2, 10));
   button("SCRAM (rods in)", () => { depth.set(100); source.set(false); if (neutrons.length > 200) scram = true; });
-  button("⟲ Reset", () => { neutrons = []; events = []; tally = []; power = []; total = 0; steady = 0; scram = false; source.set(true); depth.set(80); });
+  button("Reset", () => { neutrons = []; events = []; tally = []; power = []; total = 0; steady = 0; scram = false; source.set(true); depth.set(80); });
 
   rods.forEach(x => handle(() => [X0 + x, Y0 + depth.value / 100 * CORE.h], (a, y) => depth.set(Math.round((y - Y0) / CORE.h * 100)), 26));
   const k = () => { const made = tally.reduce((s, c) => s + c.made, 0), lost = tally.reduce((s, c) => s + c.lost, 0); return lost > 30 ? made / lost : 0; };

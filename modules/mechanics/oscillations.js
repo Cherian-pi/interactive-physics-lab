@@ -23,7 +23,7 @@ function main() {
   function restart() { crossings = []; }
   function reset() { s = [first, 0, 0]; trace = []; crossings = []; }
   addPlayButton();
-  button("⟲ Reset", reset);
+  button("Reset", reset);
   button("No damping", () => { c.set(0); F.set(0); restart(); });
   button("Critical damping", () => { c.set(2 * m.value * w0()); F.set(0); reset(); play(true); });
   button("Drive at resonance", () => { c.set(0.5); F.set(2); w.set(w0()); reset(); play(true); });

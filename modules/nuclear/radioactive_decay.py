@@ -1026,7 +1026,7 @@ def render_info_panels(isotope_name: str) -> None:
         chain = data.get("chain")
         if chain is not None:
             card(
-                "⛓ Decay chain",
+                "Decay chain",
                 f"{data['symbol']} → {data['daughter_symbol']} → {chain['granddaughter_symbol']}<br>"
                 f"The daughter <strong>{data['daughter_symbol']}</strong> is also radioactive "
                 f"(real t½ = {chain['granddaughter_real_half_life']}). "
@@ -1058,7 +1058,7 @@ def sync_half_life_with_isotope(isotope_name: str) -> None:
 
 
 def render_controls() -> Tuple[str, int, float, float]:
-    st.sidebar.header("☢️ Radioactive Decay Controls")
+    st.sidebar.header("Radioactive Decay Controls")
 
     if ISOTOPE_KEY not in st.session_state:
         st.session_state[ISOTOPE_KEY] = list(ISOTOPES.keys())[0]
@@ -1081,9 +1081,9 @@ def render_controls() -> Tuple[str, int, float, float]:
     speed = st.sidebar.slider("Playback speed", 0.2, 4.0, step=0.1, key=SPEED_KEY)
 
     c1, c2, c3 = st.sidebar.columns(3)
-    play = c1.button("▶ Play", width="stretch", key="decay_play")
-    pause = c2.button("⏸ Pause", width="stretch", key="decay_pause")
-    reset = c3.button("↺ Reset", width="stretch", key="decay_reset")
+    play = c1.button("Play", width="stretch", key="decay_play")
+    pause = c2.button("Pause", width="stretch", key="decay_pause")
+    reset = c3.button("Reset", width="stretch", key="decay_reset")
 
     state = decay_state()
     if play:
@@ -1265,7 +1265,7 @@ def render_export_panel(isotope_name: str, half_life: float) -> None:
     csv_bytes = df.to_csv(index=False).encode("utf-8")
 
     card(
-        "📥 Export simulation data",
+        "Export simulation data",
         f"Download the full history ({n_rows} time steps) as a CSV. "
         "Columns include stochastic counts, theoretical exponential values, "
         "signed residuals, and half-lives elapsed — ready for plotting in Python, Excel, or Origin.",
@@ -1274,7 +1274,7 @@ def render_export_panel(isotope_name: str, half_life: float) -> None:
     dl_col, info_col = st.columns([1, 2])
     with dl_col:
         st.download_button(
-            label="⬇ Download CSV",
+            label="Download CSV",
             data=csv_bytes,
             file_name=f"decay_{isotope_name.replace('-', '').replace(' ', '_')}"
                       f"_hl{half_life:.1f}s.csv",
@@ -1323,7 +1323,7 @@ def render_live_view(isotope_name: str, half_life: float, speed: float) -> None:
     with top_right:
         # Log-scale toggle sits directly above the population graph
         log_scale = st.session_state[LOG_SCALE_KEY]
-        toggle_label = "🔢 Switch to linear scale" if log_scale else "📉 Switch to log scale"
+        toggle_label = "Switch to linear scale" if log_scale else "Switch to log scale"
         if st.button(toggle_label, key="decay_log_toggle"):
             st.session_state[LOG_SCALE_KEY] = not log_scale
             log_scale = st.session_state[LOG_SCALE_KEY]
@@ -1358,7 +1358,7 @@ def render_live_view(isotope_name: str, half_life: float, speed: float) -> None:
     if chain is not None:
         data = ISOTOPES[isotope_name]
         card(
-            f"⛓ Decay chain:  {data['symbol']} → {data['daughter_symbol']} → {chain['granddaughter_symbol']}",
+            f"Decay chain:  {data['symbol']} → {data['daughter_symbol']} → {chain['granddaughter_symbol']}",
             f"The daughter <strong>{data['daughter_symbol']}</strong> is itself radioactive "
             f"(real t½ = {chain['granddaughter_real_half_life']}). "
             "Solid lines = stochastic simulation of all three populations. "
@@ -1387,7 +1387,7 @@ def render_live_view(isotope_name: str, half_life: float, speed: float) -> None:
 
 def run() -> None:
     inject_module_style()
-    st.title("☢️ Radioactive Decay")
+    st.title("Radioactive Decay")
     st.caption(
         "An interactive physics lab for Nuclear Decay"
     )

@@ -21,7 +21,7 @@ function main() {
   function launch() { p = { x: x0[0], y: x0[1], vx: v0[0], vy: v0[1] }; t = 0; trail = []; }
   launch();
   addPlayButton();
-  button("⟲ Launch again", () => { launch(); play(true); });
+  button("Launch again", () => { launch(); play(true); });
   button("Keep this path", () => { shots.push(trail.slice()); if (shots.length > 5) shots.shift(); });
   button("Clear paths", () => { shots = []; });
   button("No electric field", () => { E = [0, 0]; launch(); play(true); });

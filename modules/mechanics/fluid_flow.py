@@ -686,7 +686,7 @@ This simulation shows **passive tracer transport** in idealized 2D flow fields.
     c1, c2, c3 = st.columns(3)
 
     with c1:
-        if st.button("▶ Play", key=f"{SECTION}_play_btn", width="stretch"):
+        if st.button("Play", key=f"{SECTION}_play_btn", width="stretch"):
             if st.session_state[f"{SECTION}_sim_time"] >= t_max:
                 particles0 = initialize_particles(n_particles, domain_half, injection_mode)
                 reset_simulation(particles0, trail_points)
@@ -695,12 +695,12 @@ This simulation shows **passive tracer transport** in idealized 2D flow fields.
             st.rerun()
 
     with c2:
-        if st.button("⏸ Pause", key=f"{SECTION}_pause_btn", width="stretch"):
+        if st.button("Pause", key=f"{SECTION}_pause_btn", width="stretch"):
             st.session_state[f"{SECTION}_playing"] = False
             st.rerun()
 
     with c3:
-        if st.button("⟲ Reset / Reseed", key=f"{SECTION}_reset_btn", width="stretch"):
+        if st.button("Reset / Reseed", key=f"{SECTION}_reset_btn", width="stretch"):
             reseed_particles(n_particles, domain_half, injection_mode, trail_points)
             st.rerun()
 

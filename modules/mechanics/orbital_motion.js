@@ -34,7 +34,7 @@ function main() {
     v0 = [-r0[1] / d * s, r0[0] / d * s]; reset(); play(true);
   }
   addPlayButton();
-  button("⟲ Reset", reset);
+  button("Reset", reset);
   button("Circular orbit", () => circular(1));
   button("Escape speed", () => circular(Math.SQRT2 * 1.001));
   button("Speed up 5%", () => kick(1.05));
