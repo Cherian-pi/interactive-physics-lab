@@ -8,7 +8,7 @@ A physics simulation app built with Python and Streamlit, covering topics from p
 
 ## Overview
 
-I started this in March 2026 with projectile motion and an electric field visualiser, and added more topics over time. There are now 63 simulations, from basic mechanics to cosmology.
+There are now 63 simulations, from basic mechanics to cosmology.
 
 You can change the values and see what happens. In most of the simulations you can also drag objects on the screen. They are meant for school and undergraduate students, or anyone who wants to revise a topic.
 
