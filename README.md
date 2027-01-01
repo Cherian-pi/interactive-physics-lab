@@ -8,9 +8,9 @@ A physics simulation app built with Python and Streamlit, covering topics from p
 
 ## Overview
 
-I started this project with a few simulations in mechanics and electromagnetism. It now has 63, sorted by topic.
+I started this in March 2026 with projectile motion and an electric field visualiser, and added more topics over time. There are now 63 simulations, from basic mechanics to cosmology.
 
-In most of them you can drag things around and watch what happens. Throw a planet too fast and it leaves its star. Put a third filter between two crossed ones and the light comes back.
+You can change the values and see what happens. In most of the simulations you can also drag objects on the screen. They are meant for school and undergraduate students, or anyone who wants to revise a topic.
 
 ---
 
@@ -59,7 +59,7 @@ Physics Data Dashboard, for plotting and fitting your own CSV files
 
 ## Features
 
-- Drag objects or use the sliders, and the numbers and graphs update as you go
+- Sliders and draggable objects, with live graphs and readings
 - Challenges to try in every simulation except the data dashboard
 - Three quiz questions and a printable one-page worksheet for every simulation
 - Finished challenges and quiz scores are saved in your browser, with no account needed
@@ -69,7 +69,7 @@ Physics Data Dashboard, for plotting and fitting your own CSV files
 
 ## For Teaching
 
-The simulations can be used in a lesson or for self-study. Each one has its own link, so you can send a class straight to the right page. The worksheets have the answers at the bottom, below a line where you can cut them off.
+Each simulation has its own link, which can be shared with a class. The worksheets are one page each. Answers are at the bottom, below a dashed line, so they can be cut off before handing them out.
 
 The questions are in `content/questions.txt`. If you change them, make the worksheets again with:
 
